@@ -291,16 +291,6 @@
   .ending-stat-num { font-size: 17px; font-weight: 700; color: #20160c; }
   .ending-stat-lbl { font-size: 11px; color: #54432d; margin-top: 2px; }
 
-  @media (max-width: 900px) {
-    .logbook-panel { width: 225px; height: 138px; }
-    .crew-panel { width: 80px; }
-    .hud-top-right { right: 98px; }
-    .crew-bubble { right: 84px; width: 250px; }
-    #ledger-overlay { padding: 10px 94px 10px 10px; }
-    .ledger-spread { grid-template-columns: 1fr; }
-    .ledger-spine-shadow { display: none; }
-  }
-
   /* ==================== V5 标题界面视觉拉满 ==================== */
   #title-screen {
     background: #040909 !important;
@@ -619,105 +609,313 @@
   .depart-soft-warn { font-size: 11.5px; color: #8c1a1e; font-weight: 700; text-align: center; }
 
 
-  /* ==================== V7 标题音频启声按钮 + 五情绪立绘联动 + 配音英文字幕微提示 ==================== */
-  #btn-title-audio {
-    position: absolute; top: 16px; right: 18px; z-index: 6;
-    background: rgba(10, 17, 16, 0.88); border: 1.5px solid var(--brass-mid);
-    color: #f3e4c2; font-family: var(--font-serif); font-size: 12.5px; letter-spacing: 0.1em;
-    padding: 7px 14px; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.82); transition: 0.2s;
+  /* ==================== 手机端专属横板舞台容器（支持原生横屏 + 竖握自动 90° 横板） ==================== */
+  #landscape-stage {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    overflow: hidden; background: var(--sea-void);
   }
-  #btn-title-audio:hover { border-color: var(--brass-bright); background: #262015; color: #fff; }
-  #btn-title-audio.active { border-color: #74d4be; color: #dcfbf3; box-shadow: 0 0 14px rgba(102, 212, 188, 0.32); }
-
-  .crew-card[data-mood="smirk"] .crew-portrait-img { filter: contrast(1.26) brightness(1.04) sepia(0.28) saturate(1.18); transform: scale(1.04); }
-  .crew-card[data-mood="smirk"] .crew-mood-tag { border-color: #c88642; color: #ffd9a8; }
-  .crew-card[data-mood="injured"] .crew-portrait-img { filter: contrast(1.22) brightness(0.76) saturate(0.55) sepia(0.35); }
-  .crew-card[data-mood="injured"] .crew-mood-tag { border-color: #b53a3a; color: #ffadad; }
-
-  .vo-en-whisper {
-    margin-top: 6px; padding-top: 5px; border-top: 1px dotted rgba(82, 58, 28, 0.34);
-    font-size: 11.5px; line-height: 1.48; color: #5b4832; font-style: italic;
+  /* 舞台内部全部浮层相对于 #landscape-stage 定位，确保 90° 横置时整体同步旋转 */
+  #landscape-stage > #game-canvas,
+  #landscape-stage > #lightning-flash,
+  #landscape-stage > #amber-flash,
+  #landscape-stage > #cobweb-overlay,
+  #landscape-stage > #terror-vignette,
+  #landscape-stage > #mooring-toast,
+  #landscape-stage > #hull-breach-banner,
+  #landscape-stage > #abyss-eye-wrap,
+  #landscape-stage > #red-eye-swarm,
+  #landscape-stage > #cg-overlay,
+  #landscape-stage > #handoff-overlay,
+  #landscape-stage > #crew-unlock-overlay,
+  #landscape-stage > #title-screen,
+  #landscape-stage > #hud,
+  #landscape-stage > #ledger-overlay,
+  #landscape-stage > #ending-screen {
+    position: absolute;
   }
-  .vo-speaking-dot {
-    display: inline-block; margin-right: 4px; color: #8c2420; font-style: normal;
-    animation: blinkText 0.9s infinite;
-  }
-  .mixer-toggle-row {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 11.5px; color: #e2d3b2; padding-top: 4px; border-top: 1px solid rgba(142, 111, 64, 0.32);
-  }
-  .mixer-vo-info { font-size: 10px; color: #8fb8ac; line-height: 1.4; }
-
-  /* ==================== V7 手机端触控摇杆与响应式适配 ==================== */
   #game-canvas { touch-action: none; }
-  html, body { height: 100dvh; }
-  #mobile-joystick-wrap {
-    position: fixed; left: 16px; bottom: 72px; z-index: 32;
-    width: 118px; height: 118px; display: none; align-items: center; justify-content: center;
-    pointer-events: auto; touch-action: none;
-  }
-  .joy-base {
-    position: relative; width: 108px; height: 108px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(22, 34, 32, 0.72), rgba(7, 13, 13, 0.86));
-    border: 2px solid rgba(212, 174, 106, 0.68);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.82), inset 0 0 16px rgba(0,0,0,0.72);
-  }
-  .joy-knob {
-    position: absolute; left: 50%; top: 50%; width: 42px; height: 42px;
-    margin-left: -21px; margin-top: -21px; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #d4ae6a, #6c5024);
-    border: 1.5px solid #fff0cc; box-shadow: 0 4px 12px rgba(0,0,0,0.85);
-    pointer-events: none; transition: transform 0.05s linear;
-  }
-  #mobile-log-toggle { display: none; }
+  .ledger-page, .logbook-entries, .title-guide, .handoff-card, .telegraph-desk { -webkit-overflow-scrolling: touch; }
 
-  @media (pointer: coarse), (max-width: 960px) {
-    #mobile-joystick-wrap { display: flex; }
-    #mobile-log-toggle { display: inline-block; }
-    .logbook-panel {
-      left: 10px; bottom: 196px; width: 220px; max-width: 62vw; height: 116px;
-      display: none;
-    }
-    .logbook-panel.mobile-open { display: flex; }
-    .hud-top-left { top: 8px; left: 8px; gap: 5px; transform-origin: top left; }
-    .tidal-clock-widget { width: 58px; padding: 2px 2px 3px; }
-    .tidal-clock-widget svg { width: 44px; height: 44px; }
-    .speed-dial { width: 62px; height: 62px; }
-    .stats-stack { min-width: 158px; padding: 5px 7px; }
-    .stat-row { grid-template-columns: 32px 1fr 38px; font-size: 10.5px; gap: 4px; }
-    .meta-strip { font-size: 9.5px; gap: 3px; flex-wrap: wrap; }
-    .compass-hint { max-width: 168px; font-size: 10px; padding: 3px 6px; }
-    #captain-sticky-note { top: 122px; left: 8px; width: 174px; font-size: 10.5px; }
-    .zone-banner { top: 6px; font-size: 10.5px; padding: 3px 10px; max-width: 44vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .hud-top-right { top: 8px; right: 76px; gap: 4px; padding: 3px 5px; }
-    .mini-icon-btn { font-size: 10.5px; padding: 4px 6px; }
-    .crew-panel { top: 8px; right: 6px; bottom: 68px; width: 66px; gap: 4px; padding: 4px 3px; }
+  /* 竖握手机时自动将整个游戏舞台顺时针旋转 90° 变为真正横板！ */
+  body.force-landscape #landscape-stage {
+    width: 100vh; height: 100vw;
+    width: 100dvh; height: 100dvw;
+    transform: rotate(90deg) translateY(-100%);
+    transform-origin: top left;
+  }
+
+  /* 虚拟黄铜触控舵盘摇杆（移动端/横板触屏自动显现，桌面端默认隐藏） */
+  #touch-joystick {
+    display: none; position: absolute; bottom: max(10px, env(safe-area-inset-bottom)); left: max(12px, env(safe-area-inset-left));
+    width: 108px; height: 108px; border-radius: 50%; z-index: 32; touch-action: none;
+    background: radial-gradient(circle, rgba(22, 34, 32, 0.56) 0%, rgba(9, 14, 14, 0.78) 76%, rgba(142, 111, 64, 0.48) 100%);
+    border: 2px solid rgba(212, 174, 106, 0.68);
+    box-shadow: 0 6px 22px rgba(0,0,0,0.75), inset 0 0 18px rgba(0,0,0,0.75);
+  }
+  #touch-joystick::before {
+    content: "北"; position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+    font-size: 9px; color: rgba(212, 174, 106, 0.7); pointer-events: none;
+  }
+  #touch-joy-knob {
+    position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin-left: -20px; margin-top: -20px;
+    border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 35% 30%, #e4be76, #876632 62%, #3a2a12 100%);
+    border: 1.5px solid #fff0c8; box-shadow: 0 3px 10px rgba(0,0,0,0.85);
+    transition: transform 0.04s linear;
+  }
+  #btn-mobile-log { display: none; }
+
+  /* ==================== 手机端横板完整适配（置于样式最末，绝对不被桌面规则覆盖） ==================== */
+  body.mobile-landscape #touch-joystick { display: block; }
+  body.mobile-landscape #btn-mobile-log { display: inline-block; }
+
+  /* 标题封面横板紧凑化：保证 360px~430px 高度一屏完整美观 */
+  body.mobile-landscape .title-content { padding: 10px 24px; max-width: 600px; }
+  body.mobile-landscape .title-crest { font-size: 10px; margin-bottom: 4px; letter-spacing: 0.3em; }
+  body.mobile-landscape .title-main { font-size: clamp(34px, 11%, 54px); font-size: 42px; margin-bottom: 4px; }
+  body.mobile-landscape .title-ornament { width: 290px; margin-bottom: 6px; }
+  body.mobile-landscape .title-sub { font-size: 12.5px; margin-bottom: 12px; }
+  body.mobile-landscape .title-menu { width: auto; flex-direction: row; flex-wrap: nowrap; justify-content: center; gap: 8px; padding: 10px 14px; }
+  body.mobile-landscape .title-menu .brass-btn { font-size: 12.5px; padding: 7px 14px; white-space: nowrap; }
+  body.mobile-landscape .title-guide { margin-top: 8px; padding: 7px 10px; font-size: 11px; line-height: 1.48; max-height: 92px; overflow-y: auto; }
+  body.mobile-landscape .title-era-foot { margin-top: 8px; font-size: 9.5px; }
+
+  /* 左上 HUD：紧凑横排，留出绝大部分深海视野 */
+  body.mobile-landscape .hud-top-left { top: 6px; left: max(8px, env(safe-area-inset-left)); gap: 5px; }
+  body.mobile-landscape .tidal-clock-widget { width: 52px; padding: 2px 2px 3px; }
+  body.mobile-landscape .tidal-clock-widget svg { width: 40px; height: 40px; }
+  body.mobile-landscape .tidal-phase-tag { font-size: 8.5px; padding: 0 4px; }
+  body.mobile-landscape .speed-dial { width: 54px; height: 54px; }
+  body.mobile-landscape .speed-mode-tag { font-size: 8.5px; padding: 0 4px; bottom: -4px; }
+  body.mobile-landscape .stats-stack { min-width: 160px; padding: 4px 7px; gap: 2px; }
+  body.mobile-landscape .stat-row { grid-template-columns: 28px 1fr 36px; gap: 4px; font-size: 10px; }
+  body.mobile-landscape .stat-track { height: 7px; }
+  body.mobile-landscape .stat-val { font-size: 9.5px; }
+  body.mobile-landscape .meta-strip { font-size: 9.5px; padding-top: 2px; gap: 4px; }
+  body.mobile-landscape .compass-hint { font-size: 10px; padding: 2px 6px; max-width: 174px; margin-top: 2px; }
+  body.mobile-landscape .hull-alert-badge { font-size: 9.5px; padding: 2px 6px; }
+
+  /* 船长便签条：横板紧凑停靠左上角下方 */
+  body.mobile-landscape #captain-sticky-note { top: 106px; left: max(8px, env(safe-area-inset-left)); width: 172px; font-size: 10px; }
+  body.mobile-landscape #captain-sticky-note.collapsed { width: 82px; }
+  body.mobile-landscape .sticky-head { padding: 2px 6px; font-size: 9.5px; }
+  body.mobile-landscape .sticky-body { padding: 4px 6px; line-height: 1.4; }
+
+  body.mobile-landscape .zone-banner { top: 6px; font-size: 11px; padding: 3px 11px; }
+  body.mobile-landscape #abyss-eye-wrap { top: 2px; width: 124px; height: 62px; }
+  body.mobile-landscape #abyss-eye-shell { width: 120px; height: 60px; }
+  body.mobile-landscape #mooring-toast,
+  body.mobile-landscape #hull-breach-banner { top: 34px; font-size: 11px; padding: 4px 14px; }
+
+  /* 右上角工具条 */
+  body.mobile-landscape .hud-top-right { top: 6px; right: calc(74px + env(safe-area-inset-right)); padding: 3px 5px; gap: 4px; }
+  body.mobile-landscape .mini-icon-btn { font-size: 10.5px; padding: 3px 6px; }
+
+  /* 航海日志默认收起，点击右上「日志」按钮展开，不遮挡左下舵盘 */
+  body.mobile-landscape .logbook-panel {
+    display: none; bottom: 56px; left: 132px;
+    width: 260px; height: 134px; z-index: 36;
+  }
+  body.mobile-landscape .logbook-panel.mobile-open { display: flex; }
+  body.mobile-landscape .logbook-entries { font-size: 10.5px; padding: 5px 7px; }
+
+  /* 底部装备栏：单行居中，完美避开左下摇杆与右侧船员栏 */
+  body.mobile-landscape .dock-prompt { bottom: 52px; padding: 5px 14px; font-size: 12px; }
+  body.mobile-landscape .action-hotbar {
+    bottom: max(6px, env(safe-area-inset-bottom)); left: calc(50% + 18px);
+    gap: 3px; padding: 3px 5px;
+  }
+  body.mobile-landscape .hotbar-btn { width: 39px; height: 37px; }
+  body.mobile-landscape .hotbar-btn .hb-icon { font-size: 13px; }
+  body.mobile-landscape .hotbar-btn .hb-lbl { font-size: 8.5px; margin-top: 1px; }
+  body.mobile-landscape .hotbar-btn .hb-key { display: none; }
+
+  /* 右侧船员面板：横板窄条 */
+  body.mobile-landscape .crew-panel {
+    top: 6px; bottom: 6px; right: max(6px, env(safe-area-inset-right));
+    width: 66px; gap: 4px; padding: 4px 3px;
+  }
+  body.mobile-landscape .crew-panel-title { font-size: 9px; padding-bottom: 2px; }
+  body.mobile-landscape .crew-card { min-height: 52px; }
+  body.mobile-landscape .crew-name { font-size: 9px; }
+  body.mobile-landscape .crew-role { display: none; }
+  body.mobile-landscape .crew-mood-tag { font-size: 8px; padding: 0 2px; }
+  body.mobile-landscape .crew-bubble { right: 72px; width: 248px; padding: 8px 10px; font-size: 11.5px; line-height: 1.48; }
+  body.mobile-landscape .crew-bubble-head { font-size: 10.5px; margin-bottom: 4px; }
+  body.mobile-landscape .bubble-reply-btn { font-size: 10.5px; padding: 4px 6px; }
+
+  /* 手账弹窗：横板坚持【左右双页横排展开】！绝不堆叠成竖版 */
+  body.mobile-landscape #ledger-overlay {
+    padding: 6px calc(76px + env(safe-area-inset-right)) 6px max(8px, env(safe-area-inset-left));
+  }
+  body.mobile-landscape .ledger-book { height: 94%; max-height: 94%; }
+  body.mobile-landscape .ledger-tabs { gap: 3px; padding-left: 8px; }
+  body.mobile-landscape .ledger-tab { font-size: 11px; padding: 4px 10px; letter-spacing: 0.06em; }
+  body.mobile-landscape .ledger-tab.active { padding-bottom: 6px; }
+  body.mobile-landscape .ledger-close { font-size: 10.5px; padding: 3px 9px; }
+  body.mobile-landscape .ledger-spread { grid-template-columns: 40% 60% !important; border-width: 2.5px; }
+  body.mobile-landscape .ledger-spine-shadow { display: block !important; left: 40%; width: 28px; margin-left: -14px; }
+  body.mobile-landscape #ledger-left { padding: 10px 14px 10px 10px; }
+  body.mobile-landscape #ledger-right { padding: 10px 12px 10px 16px; }
+  body.mobile-landscape .ledger-illus-wrap { margin-bottom: 6px; max-height: 155px; }
+  body.mobile-landscape .ledger-caption { font-size: 10.5px; margin-bottom: 6px; }
+  body.mobile-landscape .ledger-crew-note { padding: 6px 8px; font-size: 11px; line-height: 1.46; }
+  body.mobile-landscape .ledger-title { font-size: 15px; padding-bottom: 5px; margin-bottom: 7px; }
+  body.mobile-landscape .ledger-story-box p { font-size: 12.5px; line-height: 1.62; margin-bottom: 8px; }
+  body.mobile-landscape .choice-list { gap: 5px; }
+  body.mobile-landscape .choice-btn { padding: 6px 9px; gap: 8px; }
+  body.mobile-landscape .choice-badge { width: 26px; height: 26px; font-size: 10px; }
+  body.mobile-landscape .choice-text-main { font-size: 12px; }
+  body.mobile-landscape .choice-text-sub { font-size: 10px; }
+  body.mobile-landscape .place-card,
+  body.mobile-landscape .inv-card,
+  body.mobile-landscape .quest-card { padding: 6px 8px; gap: 8px; margin-bottom: 5px; }
+  body.mobile-landscape .inv-thumb { width: 40px; height: 40px; }
+  body.mobile-landscape .inv-name { font-size: 12px; }
+  body.mobile-landscape .inv-desc { font-size: 10.5px; line-height: 1.38; }
+
+  /* 紧凑 CG 弹窗、船员解锁弹窗、交接弹窗、结局电报横板防裁剪 */
+  body.mobile-landscape #cg-overlay { top: 8%; width: clamp(250px, 38%, 370px); max-height: 46%; padding: 6px 8px; }
+  body.mobile-landscape #cg-overlay .cg-frame { max-height: 130px; }
+  body.mobile-landscape #cg-overlay .cg-subtitle { font-size: 11.5px; margin-top: 4px; }
+  body.mobile-landscape .crew-unlock-card {
+    padding: 12px 16px; max-height: 92%; overflow-y: auto; display: grid;
+    grid-template-columns: 108px 1fr; gap: 10px 14px; align-items: center; text-align: left; width: min(520px, 86%);
+  }
+  body.mobile-landscape .crew-unlock-badge { grid-column: 1 / -1; text-align: center; margin-bottom: 0; }
+  body.mobile-landscape .crew-unlock-portrait { width: 104px; height: 122px; margin: 0; grid-row: span 4; }
+  body.mobile-landscape .crew-unlock-name { font-size: 17px; }
+  body.mobile-landscape .crew-unlock-line { font-size: 12px; margin-bottom: 4px; padding: 6px 9px; }
+  body.mobile-landscape .handoff-card { padding: 12px 16px; max-height: 92%; overflow-y: auto; gap: 8px; }
+  body.mobile-landscape .handoff-top { grid-template-columns: 1fr 118px; gap: 10px; }
+  body.mobile-landscape .handoff-item-art { max-height: 135px; }
+  body.mobile-landscape .handoff-crew-box img { min-height: 82px; }
+  body.mobile-landscape .handoff-dialogue { font-size: 12px; line-height: 1.52; padding: 7px 10px; }
+  body.mobile-landscape .telegraph-desk { padding: 12px 16px; max-height: 92%; overflow-y: auto; }
+  body.mobile-landscape .telegraph-title { font-size: 18px; }
+  body.mobile-landscape .telegraph-tape { font-size: 12px; line-height: 1.58; padding: 9px 12px; margin-bottom: 8px; }
+  body.mobile-landscape .ending-stats { margin-bottom: 10px; }
+
+
+  /* ==================== V7 标题界面音乐开关 + 混音器配音条 ==================== */
+  #btn-title-bgm {
+    position: absolute; top: 16px; right: 18px; z-index: 6;
+    background: rgba(10, 17, 16, 0.86); border: 1px solid var(--brass-mid);
+    color: #ecdcb8; font-family: var(--font-serif); font-size: 12px; letter-spacing: 0.1em;
+    padding: 6px 12px; cursor: pointer; transition: 0.2s;
+  }
+  #btn-title-bgm:hover { border-color: var(--brass-bright); color: #fff; background: rgba(38, 30, 18, 0.92); }
+  .mixer-popover { width: 256px !important; }
+  .mixer-vo-meta {
+    font-size: 10.5px; color: #9db8ae; border-top: 1px dashed rgba(142, 111, 64, 0.35);
+    padding-top: 6px; display: flex; flex-direction: column; gap: 5px;
+  }
+  .vo-test-row { display: flex; gap: 4px; }
+  .vo-test-btn {
+    flex: 1; background: #1d2624; border: 1px solid #6b532f; color: #e8dab8;
+    font-family: var(--font-serif); font-size: 10.5px; padding: 3px 2px; cursor: pointer;
+  }
+  .vo-test-btn:hover { border-color: var(--brass-bright); background: #362a18; color: #fff; }
+
+  /* ==================== V7 手机端横版触控虚拟舵盘与快捷按键 ==================== */
+  #touch-controls {
+    position: fixed; inset: 0; pointer-events: none; z-index: 32; display: none;
+  }
+  #touch-controls.active { display: block; }
+  #touch-joy-base {
+    position: absolute; left: 16px; bottom: 16px; width: 108px; height: 108px;
+    border-radius: 50%; pointer-events: auto; touch-action: none;
+    background: radial-gradient(circle, rgba(24, 34, 32, 0.42), rgba(8, 13, 13, 0.72));
+    border: 2px solid rgba(212, 174, 106, 0.65); box-shadow: 0 0 18px rgba(0,0,0,0.65);
+    display: flex; align-items: center; justify-content: center;
+  }
+  #touch-joy-knob {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #d9b56e, #6e5226);
+    border: 1.5px solid #fff0cb; box-shadow: 0 4px 12px rgba(0,0,0,0.75);
+    transform: translate(0px, 0px); transition: transform 0.05s linear;
+  }
+  .touch-actions {
+    position: absolute; right: 86px; bottom: 16px; display: flex; gap: 8px; pointer-events: auto;
+  }
+  .touch-act-btn {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(20, 26, 25, 0.84); border: 1.5px solid var(--brass-bright);
+    color: #f6e7c6; font-family: var(--font-serif); font-size: 12px; font-weight: 700;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.75); touch-action: manipulation;
+  }
+  .touch-act-btn:active { background: #4a371b; transform: scale(0.94); }
+
+  @media (pointer: coarse) {
+    #touch-controls { display: block; }
+  }
+
+  /* ==================== V7 手机端横版全面适配（360px~560px 矮屏横握优化） ==================== */
+  @media (max-height: 560px), (max-width: 960px) and (orientation: landscape) {
+    .hud-top-left { top: 6px; left: 6px; gap: 5px; }
+    .tidal-clock-widget { width: 58px; padding: 2px; }
+    .tidal-clock-widget svg { width: 42px; height: 42px; }
+    .tidal-phase-tag { font-size: 9px; padding: 0 4px; }
+    .speed-dial { width: 58px; height: 58px; }
+    .speed-mode-tag { font-size: 8.5px; padding: 0 4px; bottom: -4px; }
+    .stats-stack { min-width: 166px; padding: 4px 7px; gap: 2px; }
+    .stat-row { grid-template-columns: 32px 1fr 38px; font-size: 10px; gap: 4px; }
+    .stat-track { height: 7px; }
+    .stat-val { font-size: 9.5px; }
+    .meta-strip { font-size: 9.5px; gap: 4px; }
+    .compass-hint { font-size: 9.5px; padding: 2px 6px; max-width: 176px; margin-top: 2px; }
+    #captain-sticky-note { top: 104px; left: 6px; width: 172px; font-size: 10px; }
+    .zone-banner { top: 5px; font-size: 10.5px; padding: 2px 10px; }
+    .hud-top-right { top: 6px; right: 76px; padding: 2px 5px; gap: 4px; }
+    .mini-icon-btn { font-size: 10px; padding: 3px 6px; }
+    .logbook-panel { bottom: 6px; left: 132px; width: 205px; height: 84px; }
+    .logbook-header { font-size: 9.5px; padding: 2px 6px; }
+    .logbook-entries { font-size: 10px; padding: 4px 6px; line-height: 1.4; }
+    .action-hotbar { bottom: 6px; padding: 3px 5px; gap: 3px; }
+    .hotbar-btn { width: 38px; height: 36px; }
+    .hotbar-btn .hb-icon { font-size: 13px; }
+    .hotbar-btn .hb-lbl { font-size: 8px; margin-top: 1px; }
+    .hotbar-btn .hb-key { font-size: 7.5px; }
+    .dock-prompt { bottom: 52px; padding: 5px 12px; font-size: 11.5px; }
+    .crew-panel { top: 6px; right: 6px; bottom: 6px; width: 66px; gap: 4px; padding: 4px 3px; }
+    .crew-panel-title { font-size: 9px; padding-bottom: 2px; }
     .crew-card { min-height: 54px; }
-    .crew-name { font-size: 9px; }
-    .crew-role { display: none; }
-    .crew-bubble { right: 70px; width: min(260px, calc(100vw - 84px)); font-size: 12.5px; padding: 10px 12px; }
-    .action-hotbar {
-      bottom: 8px; left: 50%; max-width: 96vw; overflow-x: auto; gap: 4px; padding: 4px 6px;
-    }
-    .hotbar-btn { width: 44px; height: 44px; flex-shrink: 0; }
-    .hotbar-btn .hb-icon { font-size: 14px; }
-    .hotbar-btn .hb-lbl { font-size: 8.5px; }
-    .dock-prompt { bottom: 64px; font-size: 12.5px; padding: 6px 14px; }
-    #ledger-overlay { padding: 8px 6px; }
-    .ledger-book { height: 90dvh; }
-    .ledger-tab { font-size: 11px; padding: 6px 9px; letter-spacing: 0.04em; }
-    .ledger-spread { grid-template-columns: 1fr; overflow-y: auto; }
-    .ledger-spine-shadow { display: none; }
-    #ledger-left, #ledger-right { padding: 14px 14px; overflow-y: visible; }
-    .ledger-illus-wrap { max-height: 28vh; }
-    #cg-overlay { width: min(90vw, 420px); max-height: 44vh; top: 10vh; }
-    .handoff-top { grid-template-columns: 1fr 112px; gap: 10px; }
-    .handoff-card { padding: 14px 16px; max-height: 90dvh; overflow-y: auto; }
+    .crew-name { font-size: 8.5px; }
+    .crew-role { font-size: 7.5px; }
+    .crew-bubble { right: 70px; width: 245px; padding: 8px 11px; font-size: 11.5px; line-height: 1.5; }
+    .bubble-reply-btn { font-size: 10.5px; padding: 4px 6px; }
+    #abyss-eye-wrap { width: 120px; height: 62px; top: 2px; }
+    #abyss-eye-shell { width: 116px; height: 60px; }
+    #ledger-overlay { padding: 6px 76px 6px 6px; }
+    .ledger-book { height: 94vh; max-width: 96vw; }
+    .ledger-tab { font-size: 11px; padding: 4px 10px; }
+    .ledger-spread { grid-template-columns: 40% 60%; }
+    #ledger-left { padding: 10px 14px 10px 12px; }
+    #ledger-right { padding: 10px 12px 10px 16px; }
+    .ledger-title { font-size: 15px; margin-bottom: 7px; padding-bottom: 5px; }
+    .ledger-story-box p { font-size: 12.5px; line-height: 1.62; margin-bottom: 7px; }
+    .choice-btn { padding: 6px 9px; gap: 7px; }
+    .choice-badge { width: 26px; height: 26px; font-size: 10px; }
+    .choice-text-main { font-size: 11.5px; }
+    .choice-text-sub { font-size: 10px; }
+    .handoff-card { padding: 12px 14px; max-height: 94vh; overflow-y: auto; gap: 8px; }
+    .handoff-top { grid-template-columns: 1fr 118px; gap: 10px; }
+    .handoff-crew-box img { min-height: 96px; }
+    .handoff-dialogue { font-size: 12.5px; line-height: 1.56; padding: 8px 10px; }
+    .crew-unlock-card { padding: 12px 16px; max-height: 92vh; overflow-y: auto; }
+    .crew-unlock-portrait { width: 92px; height: 108px; }
+    .title-content { padding: 14px 20px; }
+    .title-main { font-size: 40px; margin-bottom: 4px; }
+    .title-sub { font-size: 12px; margin-bottom: 12px; }
+    .title-menu { width: 240px; padding: 10px 12px; gap: 6px; }
+    .brass-btn { font-size: 12.5px; padding: 7px 12px; }
+    .title-era-foot { margin-top: 8px; font-size: 9.5px; }
   }
 
 </style>
 </head>
 <body>
+<div id="landscape-stage">
 
 <canvas id="game-canvas"></canvas>
 <div id="lightning-flash"></div>
@@ -773,12 +971,13 @@
   </div>
 </div>
 
+
 <!-- 标题封面（视觉拉满） -->
 <div id="title-screen">
+  <button id="btn-title-bgm" title="点击开启或静音起始界面配乐">♫ 起始配乐：点击启乐</button>
   <div id="title-bg-photo"></div>
   <div id="title-vignette"></div>
   <canvas id="title-bg-canvas"></canvas>
-  <button id="btn-title-audio" title="开启或静音起始界面配乐与船长英音旁白">♫ 启声 · 原声与英音</button>
   <div class="title-content">
     <div class="title-crest">ADMIRALTY OF THE UNDER-ZEE · 1888</div>
     <h1 class="title-main">沉灯海志</h1>
@@ -854,17 +1053,26 @@
 
   <div class="hud-top-right interactive">
     <button class="mini-icon-btn" id="btn-mixer-toggle">♫ 混音</button>
+    <button class="mini-icon-btn" id="btn-mobile-log">日志</button>
     <button class="mini-icon-btn" id="btn-open-chart">海图</button>
-    <button class="mini-icon-btn" id="mobile-log-toggle">日志</button>
+    <button class="mini-icon-btn" id="btn-touch-toggle" title="切换手机横版触控舵盘">📱 触控</button>
     <div class="mixer-popover" id="mixer-popover">
       <div class="mixer-row"><span>配乐 BGM</span><input type="range" id="vol-bgm" min="0" max="1" step="0.05" value="0.42"></div>
       <div class="mixer-row"><span>海浪声景</span><input type="range" id="vol-env" min="0" max="1" step="0.05" value="0.75"></div>
       <div class="mixer-row"><span>交互音效</span><input type="range" id="vol-sfx" min="0" max="1" step="0.05" value="0.80"></div>
-      <div class="mixer-row"><span>角色配音</span><input type="range" id="vol-vo" min="0" max="1" step="0.05" value="1.00"></div>
-      <div class="mixer-toggle-row">
-        <label style="cursor:pointer;display:flex;align-items:center;gap:6px;"><input type="checkbox" id="toggle-vo" checked> 启用维多利亚英式男声配音</label>
+      <div class="mixer-row"><span>角色配音</span><input type="range" id="vol-vo" min="0" max="1" step="0.05" value="0.95"></div>
+      <div class="mixer-vo-meta">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span id="vo-voice-status">英式男声：检索中…</span>
+          <button class="vo-test-btn" id="btn-vo-toggle" style="flex:0 0 auto;padding:2px 7px;">配音:开</button>
+        </div>
+        <div class="vo-test-row">
+          <button class="vo-test-btn" data-vo-test="captain">试听船长</button>
+          <button class="vo-test-btn" data-vo-test="mate">试听大副</button>
+          <button class="vo-test-btn" data-vo-test="engineer">试听轮机</button>
+          <button class="vo-test-btn" data-vo-test="lookout">试听瞭望</button>
+        </div>
       </div>
-      <div class="mixer-vo-info" id="vo-active-badge">声线检测中…</div>
     </div>
   </div>
 
@@ -876,6 +1084,11 @@
   <div class="logbook-panel interactive" id="logbook-panel">
     <div class="logbook-header"><span>航海日志 · LOG BOOK</span><span id="clock-display">雾月廿七 20:00</span></div>
     <div class="logbook-entries" id="logbook-entries"></div>
+  </div>
+
+    <!-- 移动端横屏左下黄铜虚拟舵盘摇杆 -->
+  <div id="touch-joystick" class="interactive" title="拖动舵盘控制四向航行">
+    <div id="touch-joy-knob"></div>
   </div>
 
   <div class="dock-prompt interactive" id="dock-prompt"><span id="dock-prompt-text">[E] 抛锚靠泊 · 灰钟港</span></div>
@@ -891,9 +1104,6 @@
     <button class="hotbar-btn" id="hb-pause" title="暂停 / 继续 (Space)"><span class="hb-key">␣</span><span class="hb-icon" id="hb-pause-icon">❚❚</span><span class="hb-lbl" id="hb-pause-lbl">暂停</span></button>
   </div>
 
-  <div id="mobile-joystick-wrap" class="interactive" title="拖动虚拟舵盘航行">
-    <div class="joy-base" id="joy-base"><div class="joy-knob" id="joy-knob"></div></div>
-  </div>
   <div class="crew-panel interactive" id="crew-panel"><div class="crew-panel-title">舰桥船组</div></div>
 </div>
 
@@ -932,6 +1142,7 @@
   </div>
 </div>
 
+</div><!-- /#landscape-stage -->
 <audio id="bgm-audio" loop preload="auto"></audio>
 
 <script>
@@ -953,41 +1164,41 @@ const CREW_DEF = [
   {
     id: 'captain', name: '船长', role: '晦灯号主', imgKey: 'char_captain', isCaptain: true,
     dialogs: [
-      { speaker: 'captain', emotion: 'neutral', mood: 'calm', text: '“罗盘玻璃又凝了一层咸露……在这片地下海泽，北极针总在午夜执拗地指向水底。”', voEn: 'Salt dew clouds the compass glass once more... Down upon this sunless zee, the north needle turns stubbornly toward the abyss at midnight.' },
-      { speaker: 'captain', emotion: 'alert', mood: 'alert', text: '“底舱飘来铁锈与陈年烟煤的味道。这艘二手蒸汽驳船的每一颗铆钉，都像是从沉船上撬下来的。”', voEn: 'Iron rust and stale bunker coal rise from the bilge. Every last rivet on this second-hand steamer groans like plunder from a wreck.' },
-      { speaker: 'captain', emotion: 'neutral', mood: 'calm', text: '“灰钟港的钟声隔着三百寻黑水也能听见……可我已记不清地表阳光照在领口是什么温度了。”', voEn: 'Graybell tolls across three hundred fathoms of black water... yet I scarce recall the warmth of Surface sunlight upon my collar.' },
-      { speaker: 'captain', emotion: 'smirk', mood: 'smirk', text: '“只要锅炉还热、煤仓还满、船员还肯叫我一声船长，晦灯号就绝不会沉在这片死水里。”', voEn: 'So long as the boiler breathes, the bunkers hold, and these hands still call me Captain, the Dim Lantern shall not yield to this dead tide.' },
-      { speaker: 'captain', emotion: 'injured', mood: 'injured', text: '“……别去数甲板上的脚印，也别听船底钢板外的叩门声。那是海泽在试探你的名字。”', voEn: 'Do not count the footprints on the deck... nor heed the wet knocking beneath the hull plates. The zee is only testing your name.' }
+      { speaker: 'captain', emotion: 'neutral', mood: 'calm', text: '“罗盘玻璃又凝了一层咸露……在这片地下海泽，北极针总在午夜执拗地指向水底。”', voEn: 'Salt-dew clouds the binnacle glass once more. Out upon this sunless zee, even honest brass insists on pointing straight down to the abyss.' },
+      { speaker: 'captain', emotion: 'alert', mood: 'alert', text: '“底舱飘来铁锈与陈年烟煤的味道。这艘二手蒸汽驳船的每一颗铆钉，都像是从沉船上撬下来的。”', voEn: 'Rust and stale coal-dust rising from the bilge. Every last rivet on this secondhand barge groans as though pried from a wreck.' },
+      { speaker: 'captain', emotion: 'neutral', mood: 'calm', text: '“灰钟港的钟声隔着三百寻黑水也能听见……可我已记不清地表阳光照在领口是什么温度了。”', voEn: 'One may hear Greybell tolls across three hundred fathoms of black water, yet I scarce recall the warmth of surface sunlight upon my collar.' },
+      { speaker: 'captain', emotion: 'alert', mood: 'alert', text: '“只要锅炉还热、煤仓还满、船员还肯叫我一声船长，晦灯号就绝不会沉在这片死水里。”', voEn: 'So long as the furnace holds its fire and the men still answer my helm, the Dim-Lantern shall not yield to this dead water.' },
+      { speaker: 'captain', emotion: 'smirk', mood: 'unhinged', text: '“……别去数甲板上的脚印，也别听船底钢板外的叩门声。那是海泽在试探你的名字。”', voEn: 'Never count the wet footprints on deck, nor heed the rapping beneath the keel. It is merely the zee, tasting your Christian name.' }
     ]
   },
   {
     id: 'mate', name: '“余烬”克劳德', role: '大副 · 威慑', imgKey: 'char_crew',
     dialogs: [
-      { speaker: 'mate', emotion: 'smirk', mood: 'smirk', text: '灰钟港的煤雾越发黏稠了，船长。万幸我这副躯壳早已不必替肺叶操心。', voEn: 'Graybell fog grows thicker than tar, Cap’n. Small mercy a cinder-boned hulk like mine has no lungs left to choke on it.', replies: [{ label: '递去黑朗姆', res: '酒液化作一缕青烟：“够烈，船长。”（恐惧 -3，士气 +4）', terror: -3, morale: 4 }, { label: '询问西南禁区', res: '“西南方盘踞着死寂海暴，除非您带着拉撒路救生匣，否则别碰。”', terror: 0 }] },
-      { speaker: 'mate', emotion: 'alert', mood: 'alert', text: '左舷水色泛着死铅般的灰白。最安静的水面下，往往蹲着最锋利的暗礁。', voEn: 'Dead-lead shoal water off the port bow! Mark my words, Cap’n—the calmest black tide hides the sharpest teeth.', replies: [{ label: '赞许他的老练', res: '克劳德轻压三角帽檐，胸口余烬跳得更稳（士气 +3）。', morale: 3 }, { label: '追问黑市掮客', res: '“在暗巷倒卖违禁品虽来钱快，可别把港务怀疑度惹毛了。”', terror: 0 }] },
-      { speaker: 'mate', emotion: 'smirk', mood: 'unhinged', text: '胸腔里的炭火正劈啪作响——闻见了吗？前面漂着沉船与死人钱的甜味。', voEn: 'Embers are crackling in my ribs... Smell that? Wreckage ahead, and the sweet stink of dead men’s echoes.', replies: [{ label: '附和他的贪念', res: '克劳德低笑一声，摸出几枚私藏回声（回声 +8）。', echoes: 8 }, { label: '令他收敛神色', res: '“遵命，船长。我会把笑意藏回骷髅牙后。”（恐惧 -2）', terror: -2 }] },
-      { speaker: 'mate', emotion: 'terrified', mood: 'terrified', text: '水下有东西在数我们的船板！那动静绝不是暗流！', voEn: 'Something beneath the keel is counting our hull plates! By the brass—that is no undertow!', replies: [{ label: '稳住军心', res: '“舰艏炮已上膛，克劳德，稳住舵轮。”（恐惧 -3）', terror: -3 }, { label: '命他紧盯海面', res: '克劳德举起铁钩贴近船舷，死盯黑浪。', terror: 1 }] }
+      { speaker: 'mate', emotion: 'smirk', mood: 'calm', text: '灰钟港的煤雾越发黏稠了，船长。万幸我这副躯壳早已不必替肺叶操心。', voEn: 'Greybell coal-fog grows thicker by the watch, Cap’n. Thank the Drowned, these old ribs have no lungs left to fret over.', replies: [{ label: '递去黑朗姆', res: '酒液化作一缕青烟：“够烈，船长。”（恐惧 -3，士气 +4）', terror: -3, morale: 4 }, { label: '询问西南禁区', res: '“西南方盘踞着死寂海暴，除非您带着拉撒路救生匣，否则别碰。”', terror: 0 }] },
+      { speaker: 'mate', emotion: 'alert', mood: 'alert', text: '左舷水色泛着死铅般的灰白。最安静的水面下，往往蹲着最锋利的暗礁。', voEn: 'Port water’s gone the hue of dead lead, sir. Mark my word: the stillest tides always hide the sharpest teeth.', replies: [{ label: '赞许他的老练', res: '克劳德轻压三角帽檐，胸口余烬跳得更稳（士气 +3）。', morale: 3 }, { label: '追问黑市掮客', res: '“在暗巷倒卖违禁品虽来钱快，可别把港务怀疑度惹毛了。”', terror: 0 }] },
+      { speaker: 'mate', emotion: 'smirk', mood: 'unhinged', text: '胸腔里的炭火正劈啪作响——闻见了吗？前面漂着沉船与死人钱的甜味。', voEn: 'Embers in my chest are spitting sparks—catch that scent, Cap’n? Wreckage ahead, and the sweet reek of dead men’s coin.', replies: [{ label: '附和他的贪念', res: '克劳德低笑一声，摸出几枚私藏回声（回声 +8）。', echoes: 8 }, { label: '令他收敛神色', res: '“遵命，船长。我会把笑意藏回骷髅牙后。”（恐惧 -2）', terror: -2 }] },
+      { speaker: 'mate', emotion: 'terrified', mood: 'terrified', text: '水下有东西在数我们的船板！那动静绝不是暗流！', voEn: 'Something beneath the hull is counting our strakes! Hard a-port, Cap’n—that’s no mere undertow!', replies: [{ label: '稳住军心', res: '“舰艏炮已上膛，克劳德，稳住舵轮。”（恐惧 -3）', terror: -3 }, { label: '命他紧盯海面', res: '克劳德举起铁钩贴近船舷，死盯黑浪。', terror: 1 }] }
     ]
   },
   {
     id: 'engineer', name: '老巴罗', role: '轮机长 · 机械', imgKey: 'char_npc',
     dialogs: [
-      { speaker: 'engineer', emotion: 'neutral', mood: 'calm', text: '明轮轴承刚抹过三层鲸脂。想拉过载全速尽管拉，只是别指望煤仓自己长炭。', voEn: 'Three coats of whale tallow on the paddle bearings, sir. Ring full steam ahead if you please—just don’t expect the bunker to breed its own coal.', replies: [{ label: '夸赞他的手艺', res: '老巴罗咧嘴一笑，从炉灰里筛出半铲好煤（煤炭 +0.6）。', fuel: 0.6 }, { label: '询问磷火链弹', res: '“听说海面大怪影守护着磷火链弹管，装上它准能轰烂蝙蝠群！”', morale: 2 }] },
-      { speaker: 'engineer', emotion: 'alert', mood: 'alert', text: '船外海水冷得邪门，连底舱蒸汽管都在结霜！您确定没偏航？', voEn: 'The sea outside has turned unnatural cold—frost is creeping down my steam mains! Are you quite certain of our bearing, Captain?', replies: [{ label: '安抚老巴罗', res: '“有我在舰桥盯罗盘，你只管烧旺锅炉。”（恐惧 -2）', terror: -2 }, { label: '询问船体状况', res: '“跌破六成就会冒黑烟，破三成就得进水，记得去船厂修！”', terror: 0 }] },
-      { speaker: 'engineer', emotion: 'injured', mood: 'injured', text: '龙骨刚才像湿柴一样嘎吱响了一声！要是再撞礁石，我这把老骨头就得去堵窟窿了！', voEn: 'The keel groaned like sodden timber just now... One more reef scrape and I’ll be plugging the breach with my own tired ribs.', replies: [{ label: '许诺回港加薪', res: '“哼，这还像句人话！我再去拧紧铆钉。”（士气 +4）', morale: 4 }, { label: '让他备好焊钳', res: '老巴罗攥紧火钳，额头渗出混着煤灰的冷汗。', terror: 0 }] }
+      { speaker: 'engineer', emotion: 'neutral', mood: 'calm', text: '明轮轴承刚抹过三层鲸脂。想拉过载全速尽管拉，只是别指望煤仓自己长炭。', voEn: 'Paddle bearings have three fresh coats of whale-tallow, sir. Push her to full steam if ye must, though the bunker won’t shovel itself.', replies: [{ label: '夸赞他的手艺', res: '老巴罗咧嘴一笑，从炉灰里筛出半铲好煤（煤炭 +0.6）。', fuel: 0.6 }, { label: '询问磷火链弹', res: '“听说海面大怪影守护着磷火链弹管，装上它准能轰烂蝙蝠群！”', morale: 2 }] },
+      { speaker: 'engineer', emotion: 'alert', mood: 'alert', text: '船外海水冷得邪门，连底舱蒸汽管都在结霜！您确定没偏航？', voEn: 'Blast this brine—it’s cold enough to rime the main steam-pipes down below! Are ye certain of our heading, Captain?', replies: [{ label: '安抚老巴罗', res: '“有我在舰桥盯罗盘，你只管烧旺锅炉。”（恐惧 -2）', terror: -2 }, { label: '询问船体状况', res: '“跌破六成就会冒黑烟，破三成就得进水，记得去船厂修！”', terror: 0 }] },
+      { speaker: 'engineer', emotion: 'injured', mood: 'terrified', text: '龙骨刚才像湿柴一样嘎吱响了一声！要是再撞礁石，我这把老骨头就得去堵窟窿了！', voEn: 'The keel just cracked like wet timber, sir... One more reef and my old bones will be plugging the breach myself!', replies: [{ label: '许诺回港加薪', res: '“哼，这还像句人话！我再去拧紧铆钉。”（士气 +4）', morale: 4 }, { label: '让他备好焊钳', res: '老巴罗攥紧火钳，额头渗出混着煤灰的冷汗。', terror: 0 }] }
     ]
   },
   {
     id: 'lookout', name: '“红瞳”米洛', role: '瞭望手 · 洞察', imgKey: 'char_crew2',
     dialogs: [
-      { speaker: 'lookout', emotion: 'neutral', mood: 'calm', text: '灯芯刚用铜剪修齐，船长。若能寻到传说中的苍白棱镜，我们能看穿整片浓雾。', voEn: 'The wick is neatly trimmed, Captain. Should we chance upon that Pale Prism of the archives, this entire shroud of fog would lay bare before us.', replies: [{ label: '递给他咸饼干', res: '少年露出难得的笑意：“比海蚀洞里暖和多了。”（恐惧 -3，士气 +4）', terror: -3, morale: 4 }, { label: '让他扫视海面', res: '左眼红芒微闪，少年迅速排查四周浮木。', terror: 0 }] },
-      { speaker: 'lookout', emotion: 'smirk', mood: 'smirk', text: '我的左眼又在发烫……远方雾里似乎漂着一口铁皮浮棺，您要去看看吗？', voEn: 'My red eye burns again... Rather amusingly, there is a lead-sealed iron coffin bobbing out in the mist. Shall we pay our scholarly respects?', replies: [{ label: '嘉奖他的敏锐', res: '米洛举高提灯：“交给我吧，船长。”（士气 +3）', morale: 3 }, { label: '问他琥珀怀表', res: '“焦炉矿礁地窖里据说藏着伦敦沉降前的琥珀怀表，能驱散头顶那只眼。”', terror: 0 }] },
-      { speaker: 'lookout', emotion: 'terrified', mood: 'terrified', text: '您听见了吗？船底铁板下面，好像有人用湿漉漉的指甲轻轻叩门……', voEn: 'Do you hear it, Captain? Beneath the iron floorplates... wet fingernails tapping politely to be let inside...', replies: [{ label: '轻声安抚少年', res: '“只是藤壶和暗流，米洛，别把耳朵贴在甲板上。”（恐惧 -4）', terror: -4 }, { label: '追问水下倒影', res: '米洛脸色惨白：“是一排苍白手指贴着龙骨滑过去了……”', terror: 3 }] }
+      { speaker: 'lookout', emotion: 'neutral', mood: 'calm', text: '灯芯刚用铜剪修齐，船长。若能寻到传说中的苍白棱镜，我们能看穿整片浓雾。', voEn: 'Wick trimmed neat with the brass shears, Captain. Should we recover that Pale Prism, this wretched murk would hold no secrets from us.', replies: [{ label: '递给他咸饼干', res: '少年露出难得的笑意：“比海蚀洞里暖和多了。”（恐惧 -3，士气 +4）', terror: -3, morale: 4 }, { label: '让他扫视海面', res: '左眼红芒微闪，少年迅速排查四周浮木。', terror: 0 }] },
+      { speaker: 'lookout', emotion: 'smirk', mood: 'alert', text: '我的左眼又在发烫……远方雾里似乎漂着一口铁皮浮棺，您要去看看吗？', voEn: 'My crimson eye burns again, sir... Rather amusingly, there seems to be a lead-sealed coffin bobbing yonder in the fog. Shall we inspect?', replies: [{ label: '嘉奖他的敏锐', res: '米洛举高提灯：“交给我吧，船长。”（士气 +3）', morale: 3 }, { label: '问他琥珀怀表', res: '“焦炉矿礁地窖里据说藏着伦敦沉降前的琥珀怀表，能驱散头顶那只眼。”', terror: 0 }] },
+      { speaker: 'lookout', emotion: 'terrified', mood: 'terrified', text: '您听见了吗？船底铁板下面，好像有人用湿漉漉的指甲轻轻叩门……', voEn: 'Do you hear it, Captain? Beneath the iron plates—wet fingernails, tapping politely as though asking to be let aboard...', replies: [{ label: '轻声安抚少年', res: '“只是藤壶和暗流，米洛，别把耳朵贴在甲板上。”（恐惧 -4）', terror: -4 }, { label: '追问水下倒影', res: '米洛脸色惨白：“是一排苍白手指贴着龙骨滑过去了……”', terror: 3 }] }
     ]
   }
 ];
 
-const MOOD_LABELS = { calm: '沉着', neutral: '沉着', alert: '警觉', terrified: '惊惶', smirk: '冷哂', unhinged: '冷哂', injured: '受创' };
+const MOOD_LABELS = { calm: '沉着', alert: '警觉', terrified: '惊惶', unhinged: '失常' };
 
 const ISLANDS = [
   {
@@ -1229,7 +1440,7 @@ function updateDynamicFogDarken(dt) {
 const AudioEngine = {
   ctx: null, bgmEl: null, bgmStarted: false,
   volBgm: 0.42, volEnv: 0.75, volSfx: 0.80,
-  duckFactor: 1.0, voiceDuckFactor: 1.0, duckTimer: null, mutedTitle: false,
+  duckFactor: 1.0, duckTimer: null,
   waterGain: null, waterFilter: null, heartbeatTimer: 0, portAmbTimer: 0,
 
   init() {
@@ -1272,7 +1483,7 @@ const AudioEngine = {
     }
     if (state.paused) { this.waterGain.gain.setTargetAtTime(0.002, t, 0.25); return; }
     const freq = inStorm ? 1180 : (140 + speedRatio * 580);
-    const g = (inStorm ? 0.14 : (0.025 + speedRatio * 0.068)) * this.volEnv * this.voiceDuckFactor;
+    const g = (inStorm ? 0.14 : (0.025 + speedRatio * 0.068)) * this.volEnv;
     this.waterFilter.frequency.setTargetAtTime(freq, t, 0.2);
     this.waterGain.gain.setTargetAtTime(g, t, 0.2);
   },
@@ -1280,17 +1491,19 @@ const AudioEngine = {
     if (this.volEnv <= 0.01 || !this.ctx) return;
     this.playTone(freq, dur, type, gainVal * (this.volEnv / Math.max(0.1, this.volSfx)), slideTo);
   },
+  voiceDuck: 1.0, bgmMuted: false,
   applyBgmVolume() {
-    if (this.bgmEl) this.bgmEl.volume = this.mutedTitle ? 0 : Math.max(0, Math.min(1, this.volBgm * this.duckFactor * this.voiceDuckFactor));
+    if (!this.bgmEl) return;
+    const target = this.bgmMuted ? 0 : Math.max(0, Math.min(1, this.volBgm * this.duckFactor * this.voiceDuck));
+    this.bgmEl.volume = target;
   },
-  setVoiceDuck(active) {
-    // 配音开口时 BGM 与海浪自动压低 35% (0.65)，播毕平滑恢复
-    this.voiceDuckFactor = active ? 0.65 : 1.0;
+  setVoiceDucking(active) {
+    this.voiceDuck = active ? 0.65 : 1.0; // 配音开口时 BGM 与海浪自动压低 35%
     this.applyBgmVolume();
     if (this.waterGain && this.ctx) {
+      const t = this.ctx.currentTime;
       const cur = Math.max(0.001, this.waterGain.gain.value);
-      const target = active ? Math.min(cur, 0.045 * this.volEnv * 0.65) : Math.max(0.015 * this.volEnv, cur);
-      this.waterGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.12);
+      this.waterGain.gain.setTargetAtTime(active ? cur * 0.65 : Math.min(0.08 * this.volEnv, cur / 0.65), t, 0.14);
     }
   },
   duckBGM() {
@@ -1298,16 +1511,24 @@ const AudioEngine = {
     clearTimeout(this.duckTimer);
     this.duckTimer = setTimeout(() => { this.duckFactor = 1.0; this.applyBgmVolume(); }, 1250);
   },
+  updateTitleBgmBtn() {
+    const b = document.getElementById('btn-title-bgm');
+    if (!b) return;
+    b.textContent = (!this.bgmStarted || this.bgmMuted) ? '♫ 起始配乐：点击启乐' : '♫ 起始配乐：奏响中';
+  },
   startBGM() {
-    this.init(); if (!this.bgmEl || !ASSETS.bgm || this.bgmStarted) return;
+    this.init(); if (!this.bgmEl || !ASSETS.bgm) return;
+    if (this.bgmStarted && !this.bgmEl.paused) { this.applyBgmVolume(); this.updateTitleBgmBtn(); return; }
     this.bgmStarted = true; this.bgmEl.volume = 0.01;
     this.bgmEl.play().then(() => {
+      this.updateTitleBgmBtn();
       let v = 0.01;
       const fade = setInterval(() => {
-        v = Math.min(this.volBgm * this.duckFactor, v + 0.025);
-        this.bgmEl.volume = v; if (v >= this.volBgm * this.duckFactor) clearInterval(fade);
+        const tgt = this.bgmMuted ? 0 : this.volBgm * this.duckFactor * this.voiceDuck;
+        v = Math.min(tgt, v + 0.025);
+        this.bgmEl.volume = v; if (v >= tgt) clearInterval(fade);
       }, 90);
-    }).catch(() => { this.bgmStarted = false; });
+    }).catch(() => { this.bgmStarted = false; this.updateTitleBgmBtn(); });
   },
   playTone(freq, dur, type = 'sine', gainVal = 0.08, slideTo = null) {
     if (this.volSfx <= 0.01 || !this.ctx) return;
@@ -1425,181 +1646,186 @@ const AudioEngine = {
 };
 
 
-// ==================== V7 全角色「维多利亚英式英语」情感配音引擎（全员男声 · 防叠音 · 35% Ducking） ====================
+// ==================== V7 维多利亚英式英语全员男声情感配音引擎 (VoiceEngine) ====================
 const VoiceEngine = {
   enabled: true,
-  volume: 1.0,
+  volume: 0.95,
   voices: [],
-  speakToken: 0,
-  _activeUtt: null,
-  _pendingTimer: null,
-  titleWelcomed: false,
-
-  // 严格过滤女性声线黑名单，确保全船 4 位男性角色绝不误选女声
-  FEMALE_RE: /female|woman|girl|lady|sonia|libby|maisie|serena|martha|kate|stephanie|hazel|susan|samantha|victoria|karen|moira|tessa|fiona|veena|zira|jenny|aria|sara|emma|amy|joanna|salli|kimberly|kendra|ivy|nicole|raveena|eva|claire|alice|ellen|audrey|amelie|catherine|chloe|elena|helena|laura|linda|lisa|maria|monica|natalie|nina|olivia|paula|rachel|sandra|sophie|sylvia|tracy|yvette|ting|mei|sin-ji|xiaoxiao|xiaoyi|huihui|yaoyao|x-gba|x-gbc|x-fis/i,
-  UK_MALE_NAMES: ['google uk english male', 'microsoft ryan', 'microsoft george', 'microsoft thomas', 'microsoft alfie', 'microsoft elliot', 'microsoft ethan', 'microsoft noah', 'microsoft oliver', 'daniel', 'arthur', 'malcolm', 'jamie', 'brian', 'oliver', 'x-gbb', 'x-gbd'],
-  EN_MALE_NAMES: ['microsoft david', 'microsoft guy', 'microsoft mark', 'microsoft christopher', 'microsoft eric', 'microsoft william', 'gordon', 'lee', 'sean', 'alex', 'fred', 'aaron', 'reed', 'eddy', 'rocko', 'grandpa', 'male'],
-
-  // 四人差异化英式男声配置
+  selectedByRole: {},
+  activeMode: 'detecting',
+  FEMALE_BLACKLIST: /female|woman|girl|fiona|martha|serena|stephanie|libby|sonia|maisie|hazel|susan|kate|victoria|samantha|zira|tessa|moira|karen|alice|amy|emma|joanna|salli|kendra|kimberly|ivy|aria|jenny|michelle|claire|ava|allison|catherine|elizabeth|emily|hannah|laura|linda|lisa|mary|natasha|olivia|rachel|rebecca|sarah|sophie|zoe|helen|heather|cathy|julie|nicole|paula|tina|wendy/i,
+  // 4 名全员男声角色维多利亚英音独立声线配置
   PROFILES: {
-    captain:  { label: '伦敦沉稳男声', pitch: 0.78, rate: 0.88, prefs: ['google uk english male', 'daniel', 'microsoft george', 'arthur', 'microsoft ryan'] },
-    mate:     { label: '码头粗粝男声', pitch: 0.66, rate: 1.03, prefs: ['microsoft thomas', 'arthur', 'microsoft george', 'google uk english male', 'daniel'] },
-    engineer: { label: '北方厚重男声', pitch: 0.72, rate: 0.96, prefs: ['microsoft ryan', 'oliver', 'microsoft alfie', 'google uk english male', 'microsoft david'] },
-    lookout:  { label: '书院阴郁男声', pitch: 0.92, rate: 0.84, prefs: ['microsoft elliot', 'microsoft noah', 'jamie', 'daniel', 'google uk english male'] }
+    captain:  { label: '伦敦沉稳男低音', basePitch: 0.78, baseRate: 0.89, prefer: ['google uk english male', 'microsoft george', 'daniel', 'arthur', 'microsoft ryan', 'oliver', 'malcolm'] },
+    mate:     { label: '码头粗粝男烟嗓', basePitch: 0.67, baseRate: 0.97, prefer: ['microsoft ryan', 'daniel', 'google uk english male', 'microsoft george', 'gordon', 'jamie'] },
+    engineer: { label: '北方厚重工业男声', basePitch: 0.62, baseRate: 0.84, prefer: ['microsoft george', 'oliver', 'google uk english male', 'microsoft ryan', 'daniel'] },
+    lookout:  { label: '书院阴郁神经质男声', basePitch: 1.00, baseRate: 0.86, prefer: ['arthur', 'microsoft thomas', 'microsoft alfie', 'daniel', 'google uk english male', 'microsoft ryan'] }
   },
-
-  // 五种动态情绪演技调制
+  // 5 种动态表情同步演技参数（neutral / alert / terrified / smirk / injured）
   EMOTIONS: {
-    neutral:   { pitch:  0.00, rate:  0.00, cue: null },
-    calm:      { pitch:  0.00, rate:  0.00, cue: null },
-    alert:     { pitch:  0.04, rate:  0.12, cue: null },
-    terrified: { pitch:  0.10, rate:  0.18, cue: 'gasp' },
-    smirk:     { pitch:  0.06, rate: -0.09, cue: 'cough' },
-    unhinged:  { pitch:  0.06, rate: -0.09, cue: 'cough' },
-    injured:   { pitch: -0.09, rate: -0.17, cue: 'pant' }
+    neutral:   { pitchMul: 1.00, rateMul: 0.96, preCue: null },
+    calm:      { pitchMul: 1.00, rateMul: 0.96, preCue: null },
+    alert:     { pitchMul: 1.04, rateMul: 1.12, preCue: null },
+    terrified: { pitchMul: 1.09, rateMul: 1.22, preCue: 'gasp' },
+    smirk:     { pitchMul: 1.05, rateMul: 0.86, preCue: null },
+    unhinged:  { pitchMul: 1.05, rateMul: 0.86, preCue: null },
+    injured:   { pitchMul: 0.85, rateMul: 0.75, preCue: 'cough' }
   },
-
-  // 完整中英双语映射（覆盖危机、港口剧情、招募与情境提示）
-  ZH_TO_EN: [
-    ['先靠近灰钟港按 E 抛锚靠泊', 'Bring her alongside Graybell Harbour and drop anchor, lads. We must muster our first mate at the Foglamp and an engineer at the shipyard.'],
-    ['合作愉快，船长', 'A fine bargain, Cap’n. Mind you call at the Tidal Shipyard next—we’ll need old Barrow’s iron hand on the boiler.'],
-    ['舰艏炮清过膛了', 'The bow gun’s swabbed and primed, Captain! Give the word and we’ll blow any zee-beast back to the mud.'],
-    ['多谢船长救命之恩', 'My deepest gratitude, Captain. I shall keep the crow’s nest with this red eye of mine—not a reef or phantom shall slip past.'],
-    ['糟了，黑市的动静惊动海关了', 'Blazes, Cap’n—our dealings in the dark alley woke the Customs Inspector! Either grease his palm with echoes or trust the smuggling hold!'],
-    ['暗流漩涡', 'Maelstrom dead ahead! The compass is spinning wild—ring full overdrive and haul us clear!'],
-    ['前面是海暴禁区', 'The squall’s thickening fast, Cap’n! Dead-zone hurricane ahead—hard to port, bring her about!'],
-    ['舵机断了', 'The rudder’s snapped! The bow lamp is dying—waves are stove through the deck... mercy, Captain!'],
-    ['干得漂亮', 'Splendid shot, Cap’n! Bring her close and haul that prize aboard!'],
-    ['极夜已至', 'Polar Night has swallowed the zee! Our bow lamp cannot pierce this murk—steer for the distant harbour lighthouse beams!'],
-    ['底舱还在进水', 'Bilge is still taking black water, sir! Patch these hull plates at a shipyard before she founders under our boots!'],
-    ['海浪变长了', 'Something’s foul in the swell, Cap’n... the troughs are stretching wide. An uncharted tsunami is rising out of the dark!'],
-    ['那些讨厌的飞畜生', 'At last those wretched leather-winged pests are scattered! Their wings fetch a handsome sum in the alley or the morgue.'],
-    ['皇家海军的磷火链弹管', 'By the furnace, Captain—a Royal Navy phosphor chain-shot barrel lodged in its belly! Let me bolt it to the bow gun!'],
-    ['漂亮的一炮', 'Fine gunnery, sir! That glowing heart-core will pay for a mountain of coal!'],
-    ['岸防灯塔的扫光', 'Night falls heavy upon the water, Captain. I spy the coastal lighthouse beams sweeping nearby—best make harbour while we can.'],
-    ['铅笔圈出的雾区线索', 'We have wandered far across the black water, Captain. Perhaps consult the pencilled circles on your parchment chart.']
+  // 航行动态/危机台词地道 19 世纪维多利亚英式英语映射库
+  ZH_TO_VOEN: [
+    ['先靠近灰钟港', 'Bring her alongside Greybell Harbour, press E to drop anchor, and recruit a mate at the Fog-Lamp Tavern and an engineer at the Tidal Shipyard.'],
+    ['合作愉快，船长', 'A fair bargain, Captain. Do not forget to fetch that stubborn old blacksmith from the Tidal Shipyard before we slip moorings.'],
+    ['舰艏炮清过膛了', 'Bow cannon’s swabbed and primed, Captain! Press F whenever the dark shows its teeth.'],
+    ['多谢船长救命之恩', 'My deepest gratitude, Captain. Leave the crow’s nest to my crimson eye—nothing in the murk shall slip past us.'],
+    ['暗流漩涡', 'Maelstrom dead ahead! The compass is shivering in its housing—throw her into overdrive and break clear!'],
+    ['海暴禁区', 'Captain, the squall’s rising fast and the sleet bites like needles! Dead Sea Storm ahead—come about at once!'],
+    ['舵机断了', 'The rudder’s snapped! The bow-lamp is dying—black waves are stove through the deck! God help us all!'],
+    ['干得漂亮', 'Splendid gunnery, Captain! Bring her alongside and haul up the spoils before they sink!'],
+    ['发射舰艏炮', 'Helm alert! Abyssal hostiles closing fast on our beam—press F and give them the bow gun!'],
+    ['极夜已至', 'Polar Night is upon us! The searchlight cannot pierce this pitch-black shroud—steer for the distant harbour lighthouse beams!'],
+    ['底舱还在进水', 'The bilge is still flooding, Captain! Make for a shipyard to weld these plates, or we’ll be sleeping with the Drowned!'],
+    ['岸防灯塔的扫光', 'Night deepens rapidly, Captain. Yonder coastal lighthouse beams mark safe harbour—best drop anchor ere the Polar Night falls.'],
+    ['手账【海图】', 'We have been roaming these black waters some time, Captain. Perhaps consult the pencilled circles upon our parchment sea chart?'],
+    ['无标海啸', 'Steady now, Captain... The swell’s stretching unnaturally long and the keel drags heavy. An uncharted tsunami is gathering!'],
+    ['黑市的动静惊动海关', 'Confound it—our dealings in the Black Alley drew the Customs Inspector! Bribe him with echoes, or trust the smuggling hold!'],
+    ['飞畜生终于被打散', 'Those wretched leathern bats are scattered at last! Their wings fetch a handsome price in the Black Alley or the Morgue.'],
+    ['磷火链弹管', 'Good heavens, Captain! A Royal Navy phosphor chain-shot barrel lodged in its gullet—mount that on our bow gun at once!'],
+    ['发光心核', 'A fine shot, Captain! That luminescent heart-core will fetch a king’s ransom back in port!'],
+    ['焦黑的皮翼', 'Charred leathern wings and trembling acoustic membranes litter our deck.'],
+    ['巨兽心核', 'Amidst the crimson foam rises the faintly pulsing heart-core of an abyssal leviathan.']
   ],
 
-  init() {
-    if (!('speechSynthesis' in window)) { this.updateBadge('浏览器不支持语音合成'); return; }
-    const load = () => {
-      this.voices = window.speechSynthesis.getVoices() || [];
-      this.updateBadge();
-    };
-    load();
-    window.speechSynthesis.onvoiceschanged = load;
-  },
-
-  scoreVoiceForSpeaker(v, speakerId) {
-    const name = (v.name || '').toLowerCase();
+  isMaleVoice(v) {
+    if (!v || !v.name) return false;
+    if (this.FEMALE_BLACKLIST.test(v.name)) return false;
+    const n = v.name.toLowerCase();
     const lang = (v.lang || '').toLowerCase();
-    if (!lang.startsWith('en')) return -999;
-    if (this.FEMALE_RE.test(name)) return -500; // 严格排除女声
-    let score = 0;
-    const isGB = lang.includes('gb') || lang.includes('uk') || name.includes('uk') || name.includes('british');
-    if (isGB) score += 60;
-    else if (lang.includes('au') || lang.includes('ie')) score += 35;
-    else score += 20;
-
-    if (this.UK_MALE_NAMES.some(k => name.includes(k))) score += 100;
-    else if (this.EN_MALE_NAMES.some(k => name.includes(k))) score += 65;
-
-    const prof = this.PROFILES[speakerId] || this.PROFILES.captain;
-    const prefIdx = prof.prefs.findIndex(p => name.includes(p));
-    if (prefIdx >= 0) score += (45 - prefIdx * 7);
-    return score;
+    if (!lang.startsWith('en')) return false;
+    // 明确男声关键词或已知英/美系统男声名
+    if (/male|man|boy|guy|ryan|george|daniel|arthur|oliver|malcolm|gordon|jamie|thomas|alfie|elliot|noah|david|mark|alex|fred|bruce|ralph|lee|rishi|james|william|henry|charles|edward|peter|paul|richard|sean|aaron/.test(n)) return true;
+    // 仅当是 en-GB 且不在女声黑名单中时允许作为兜底（如 Chrome/Linux 无性别标签的 en-gb）
+    if (lang.startsWith('en-gb') || lang.startsWith('en_gb')) return true;
+    return false;
   },
 
-  pickMaleVoice(speakerId) {
-    if (!this.voices.length && 'speechSynthesis' in window) {
-      this.voices = window.speechSynthesis.getVoices() || [];
+  pickVoiceForRole(role, list) {
+    const prof = this.PROFILES[role] || this.PROFILES.captain;
+    const pool = (list || this.voices).filter(v => this.isMaleVoice(v));
+    if (!pool.length) return null;
+    const gbPool = pool.filter(v => (v.lang || '').toLowerCase().startsWith('en-gb') || (v.lang || '').toLowerCase().startsWith('en_gb'));
+    const searchPools = gbPool.length ? [gbPool, pool] : [pool];
+    for (const sp of searchPools) {
+      for (const kw of prof.prefer) {
+        const hit = sp.find(v => v.name.toLowerCase().includes(kw));
+        if (hit) return hit;
+      }
+      if (sp.length) return sp[0];
     }
-    const candidates = this.voices
-      .map(v => ({ v, score: this.scoreVoiceForSpeaker(v, speakerId) }))
-      .filter(x => x.score > 0)
-      .sort((a, b) => b.score - a.score);
-    return candidates.length ? candidates[0].v : null;
+    return null;
   },
 
-  updateBadge(customMsg) {
-    const el = document.getElementById('vo-active-badge');
+  refreshVoices() {
+    if (!('speechSynthesis' in window)) {
+      this.activeMode = 'synth-male-fallback';
+      this.updateStatusUI();
+      return;
+    }
+    this.voices = window.speechSynthesis.getVoices() || [];
+    ['captain', 'mate', 'engineer', 'lookout'].forEach(r => {
+      this.selectedByRole[r] = this.pickVoiceForRole(r, this.voices);
+    });
+    const anyFound = Object.values(this.selectedByRole).find(Boolean);
+    this.activeMode = anyFound ? 'web-speech-male' : 'synth-male-fallback';
+    this.updateStatusUI();
+  },
+
+  updateStatusUI() {
+    const el = document.getElementById('vo-voice-status');
     if (!el) return;
-    if (customMsg) { el.textContent = customMsg; return; }
-    const capV = this.pickMaleVoice('captain');
-    el.textContent = capV ? `英式男声已就绪：${capV.name}` : '待载入系统英式男声（将自动降调模拟男声）';
+    const capV = this.selectedByRole.captain;
+    if (capV) {
+      const shortName = capV.name.replace(/Microsoft |Google |Online \(Natural\) - /g, '').slice(0, 18);
+      el.textContent = `英式男声：${shortName}`;
+    } else {
+      el.textContent = '男声腔调：低频合成兜底';
+    }
   },
 
-  resolveVoEn(zhText, explicitVoEn, speakerId) {
-    if (explicitVoEn) return explicitVoEn;
-    if (!zhText) return '';
-    for (const [needle, en] of this.ZH_TO_EN) {
-      if (zhText.includes(needle)) return en;
+  resolveEnglish(zh, explicitVoEn) {
+    if (explicitVoEn && explicitVoEn.trim()) return explicitVoEn.trim();
+    if (!zh) return '';
+    for (const [needle, en] of this.ZH_TO_VOEN) {
+      if (zh.includes(needle)) return en;
     }
-    if (zhText.includes('警报！')) return 'Alarm! Sea horror closing fast off the bow—man the bow cannon!';
-    return speakerId === 'captain' ? 'Steady at the helm, lads. Watch the black water.' : 'Aye, Captain. Keeping watch upon the dark tide.';
+    return 'Steady at the helm, men. Keep the furnace fed and eyes sharp upon the black water.';
   },
 
   stop() {
-    this.speakToken++;
-    clearTimeout(this._pendingTimer);
-    this._activeUtt = null;
-    if ('speechSynthesis' in window) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    clearTimeout(this._fallbackEndTimer);
+    AudioEngine.setVoiceDucking(false);
+  },
+
+  // 纯男低频共振腔节律合成兜底（绝不用女声替代）
+  playMaleFormantFallback(role, emotion, textLen) {
+    if (!AudioEngine.ctx || !this.enabled || this.volume <= 0.01) return;
+    const baseHz = { captain: 108, mate: 96, engineer: 90, lookout: 136 }[role] || 105;
+    const em = this.EMOTIONS[emotion] || this.EMOTIONS.neutral;
+    const sylCount = Math.min(9, Math.max(4, Math.round(textLen / 14)));
+    const stepMs = Math.round(165 / em.rateMul);
+    AudioEngine.setVoiceDucking(true);
+    for (let i = 0; i < sylCount; i++) {
+      setTimeout(() => {
+        const jitter = (Math.sin(i * 1.9) * 8) * em.pitchMul;
+        const f = Math.max(72, baseHz * em.pitchMul + jitter);
+        AudioEngine.playTone(f, stepMs / 1000 * 0.78, 'sawtooth', 0.048 * this.volume, f * 0.92);
+        AudioEngine.playTone(f * 2.1, stepMs / 1000 * 0.65, 'triangle', 0.022 * this.volume, f * 1.95);
+      }, i * stepMs);
     }
-    AudioEngine.setVoiceDuck(false);
+    clearTimeout(this._fallbackEndTimer);
+    this._fallbackEndTimer = setTimeout(() => AudioEngine.setVoiceDucking(false), sylCount * stepMs + 220);
   },
 
-  speak(speakerId, emotion, voEn) {
-    if (!this.enabled || this.volume <= 0.01 || !voEn || !('speechSynthesis' in window)) return;
-    this.stop();
-    const myToken = this.speakToken;
-    const prof = this.PROFILES[speakerId] || this.PROFILES.captain;
-    const emo = this.EMOTIONS[emotion] || this.EMOTIONS.neutral;
+  speak(speaker, zhText, emotion = 'neutral', explicitVoEn = '') {
+    if (!this.enabled || this.volume <= 0.01) return;
+    this.stop(); // 新台词立刻打断旧语音，严防叠音
+    const role = this.PROFILES[speaker] ? speaker : 'captain';
+    const prof = this.PROFILES[role];
+    const em = this.EMOTIONS[emotion] || this.EMOTIONS.neutral;
+    const enText = this.resolveEnglish(zhText, explicitVoEn);
+    if (!enText) return;
 
-    // 情绪气声联动（惊惶喘息 / 受创叹气 / 冷哂轻咳）
-    if (emo.cue && AudioEngine.ctx) AudioEngine.playVocalCue(emo.cue);
+    if (em.preCue) AudioEngine.playVocalCue(em.preCue);
 
-    // 根据情绪加工停顿韵律
-    let styledText = voEn;
-    if (emotion === 'injured') styledText = voEn.replace(/,\s*/g, '... ').replace(/\s*—\s*/g, '... ');
-    else if (emotion === 'terrified') styledText = voEn.replace(/\.\.\./g, '! ');
-
-    this._pendingTimer = setTimeout(() => {
-      if (myToken !== this.speakToken) return;
-      try {
-        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-        const utt = new SpeechSynthesisUtterance(styledText);
-        const voice = this.pickMaleVoice(speakerId);
-        if (voice) {
-          utt.voice = voice;
-          utt.lang = voice.lang || 'en-GB';
-        } else {
-          utt.lang = 'en-GB';
+    if ('speechSynthesis' in window) {
+      if (!this.voices.length) this.refreshVoices();
+      const chosen = this.selectedByRole[role] || this.pickVoiceForRole(role, this.voices);
+      if (chosen) {
+        try {
+          const utt = new SpeechSynthesisUtterance(enText);
+          utt.voice = chosen;
+          utt.lang = chosen.lang || 'en-GB';
+          utt.volume = Math.max(0, Math.min(1, this.volume));
+          utt.pitch = Math.max(0.5, Math.min(1.25, prof.basePitch * em.pitchMul));
+          utt.rate = Math.max(0.68, Math.min(1.38, prof.baseRate * em.rateMul));
+          utt.onstart = () => AudioEngine.setVoiceDucking(true);
+          utt.onend = () => AudioEngine.setVoiceDucking(false);
+          utt.onerror = () => AudioEngine.setVoiceDucking(false);
+          AudioEngine.setVoiceDucking(true);
+          window.speechSynthesis.speak(utt);
+          return;
+        } catch (e) {
+          AudioEngine.setVoiceDucking(false);
         }
-        // 严格锁死在低沉男性音域区间（若无明确男声包，则进一步压低 pitch 防女声感）
-        const malePenalty = voice ? 0 : -0.14;
-        utt.pitch = Math.max(0.52, Math.min(1.06, prof.pitch + emo.pitch + malePenalty));
-        utt.rate = Math.max(0.66, Math.min(1.32, prof.rate + emo.rate));
-        utt.volume = Math.max(0, Math.min(1, this.volume));
-
-        this._activeUtt = utt;
-        AudioEngine.setVoiceDuck(true);
-        utt.onstart = () => { if (myToken === this.speakToken) AudioEngine.setVoiceDuck(true); };
-        utt.onend = () => { if (myToken === this.speakToken) { this._activeUtt = null; AudioEngine.setVoiceDuck(false); } };
-        utt.onerror = () => { if (myToken === this.speakToken) { this._activeUtt = null; AudioEngine.setVoiceDuck(false); } };
-        window.speechSynthesis.speak(utt);
-      } catch (e) {
-        AudioEngine.setVoiceDuck(false);
       }
-    }, 35);
-  },
-
-  speakTitleWelcome() {
-    if (this.titleWelcomed) return;
-    this.titleWelcomed = true;
-    this.speak('captain', 'neutral', 'Three hundred fathoms beneath the false stars... where coal, blood-oaths, and sanity fetch the same bitter price. Cast off, Captain.');
+    }
+    // 浏览器无可用男声时，启用男低音共振腔兜底（绝不回退至女声）
+    this.playMaleFormantFallback(role, emotion, enText.length);
   }
 };
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => VoiceEngine.refreshVoices();
+}
 
 // ==================== 7. 日志 & 船员不重复气泡交互 ====================
 function addLog(text, cls = '') {
@@ -1644,7 +1870,7 @@ function buildCrewPanel() {
       const cur = state.crewDialogCursor[c.id] || 0;
       const pick = c.dialogs[cur % c.dialogs.length];
       state.crewDialogCursor[c.id] = (cur + 1) % c.dialogs.length;
-      crewSpeak(c.id, pick.text, pick.emotion || pick.mood, true, pick.replies, pick.voEn);
+      crewSpeak(c.id, pick.text, pick.mood, true, pick.replies, pick.voEn || '', pick.emotion || pick.mood);
     });
     panel.appendChild(card);
   }
@@ -1663,20 +1889,20 @@ function unlockCrewMember(crewId) {
     engineer: '“晦灯号的旧锅炉交给我老巴罗！管它暗礁还是海盗，绝不叫您半路熄火！”',
     lookout: '“谢谢您把我从海蚀洞里拉出来……我的红眼会替您盯紧黑雾里的每一寸死水。”'
   };
+  const linesEn = {
+    mate: 'Much obliged, Captain. So long as the boiler draws breath, these charred bones shall hold your bridge.',
+    engineer: 'Leave the Dim-Lantern’s old boiler to Barrow, sir! Reef or raider, she’ll not lose steam on my watch!',
+    lookout: 'Thank you for pulling me from that sea-cave, Captain... My crimson eye shall watch every fathom of the mist for you.'
+  };
   const ov = document.getElementById('crew-unlock-overlay');
   if (ov) {
     if (ASSETS.paper_right) document.getElementById('crew-unlock-card').style.backgroundImage = `url("${ASSETS.paper_right}")`;
     document.getElementById('crew-unlock-img').src = ASSETS[def.imgKey] || '';
     document.getElementById('crew-unlock-name').textContent = def.name;
     document.getElementById('crew-unlock-role').textContent = def.role + ' · 信赖度 52';
-    const enLines = {
-      mate: 'Much obliged, Cap’n. So long as this boiler draws breath, these cindered bones shall hold your helm steady.',
-      engineer: 'Leave the Dim Lantern’s old boiler to me, sir! Reef or raider, I’ll not let her go cold beneath your feet.',
-      lookout: 'Thank you for pulling me from that sea-cave, Captain. My red eye shall watch every fathom of black water ahead.'
-    };
-    document.getElementById('crew-unlock-line').innerHTML = `${lines[crewId] || '新船官已正式登船服役。'}<div class="vo-en-whisper"><span class="vo-speaking-dot">🔊</span>${enLines[crewId] || ''}</div>`;
+    document.getElementById('crew-unlock-line').textContent = lines[crewId] || '新船官已正式登船服役。';
     ov.classList.add('open');
-    VoiceEngine.speak(crewId, 'neutral', enLines[crewId] || '');
+    VoiceEngine.speak(crewId, lines[crewId] || '', 'neutral', linesEn[crewId] || '');
   }
 }
 
@@ -1688,7 +1914,7 @@ function setCrewMood(crewId, mood) {
 }
 
 let bubbleTimer = null;
-function crewSpeak(crewId, text, mood = 'alert', force = false, customReplies = null, voEn = null) {
+function crewSpeak(crewId, text, mood = 'alert', force = false, customReplies = null, voEn = '', emotion = '') {
   if (!state.unlockedCrew[crewId]) crewId = 'captain';
   if (!force && state.banterCooldown > 0) return;
   state.banterCooldown = force ? 2.2 : 9;
@@ -1700,19 +1926,12 @@ function crewSpeak(crewId, text, mood = 'alert', force = false, customReplies = 
   const card = document.getElementById('crew-card-' + crewId), bub = document.getElementById('bubble-' + crewId);
   const txtEl = document.getElementById('bubble-text-' + crewId), moodEl = document.getElementById('bubble-mood-' + crewId), repEl = document.getElementById('bubble-replies-' + crewId);
   if (!card || !bub) return;
-  AudioEngine.playCrewVoice(crewId, mood);
+  VoiceEngine.speak(crewId, text, emotion || mood || 'neutral', voEn);
   card.classList.add('speaking'); bub.classList.add('visible');
   moodEl.textContent = MOOD_LABELS[mood] || '沉着'; txtEl.textContent = '';
 
   let idx = 0; clearInterval(card._typeInt);
-  const spokenEn = VoiceEngine.resolveVoEn(text, voEn, crewId);
-  VoiceEngine.speak(crewId, mood, spokenEn);
-  card._typeInt = setInterval(() => {
-    idx += 2;
-    const slice = text.slice(0, idx);
-    txtEl.innerHTML = `${slice}${idx >= text.length && spokenEn ? `<div class="vo-en-whisper"><span class="vo-speaking-dot">🔊</span>${spokenEn}</div>` : ''}`;
-    if (idx >= text.length) clearInterval(card._typeInt);
-  }, 22);
+  card._typeInt = setInterval(() => { idx += 2; txtEl.textContent = text.slice(0, idx); if (idx >= text.length) clearInterval(card._typeInt); }, 22);
 
   // Bug Fix #1: 船长气泡仅呈现喃喃自语，绝不显示交互回复按钮
   if (crewId === 'captain') {
@@ -1786,12 +2005,13 @@ function startLedgerTypewriter(containerEl, skipHintEl, rawText) {
 
 function openEvent(ev) {
   state.activeEvent = ev; state.paused = true; state.ledgerOpen = true; state.ledgerTab = 'story';
-  if (ev.crewReact) crewSpeak(ev.crewReact.id, ev.crewReact.text, ev.crewReact.emotion || ev.crewReact.mood, true, null, ev.crewReact.voEn);
+  if (ev.crewReact) crewSpeak(ev.crewReact.id, ev.crewReact.text, ev.crewReact.mood, true, null, ev.crewReact.voEn || '', ev.crewReact.emotion || ev.crewReact.mood);
   renderLedger(true);
 }
 function closeLedger() {
   if (state.flags.inCharCreation) return;
-  clearInterval(ledgerTypeTimer); VoiceEngine.stop(); state.ledgerOpen = false; state.paused = false; state.activeEvent = null;
+  VoiceEngine.stop();
+  clearInterval(ledgerTypeTimer); state.ledgerOpen = false; state.paused = false; state.activeEvent = null;
   document.getElementById('ledger-overlay').classList.remove('open');
   AudioEngine.playPaper();
 }
@@ -2803,7 +3023,7 @@ function triggerRedEyeSwarm(durationMs = 6500) {
 const HANDOFF_EVENTS = {
   mate: {
     title: '舰桥交接 · 克劳德递来黑标朗姆酒瓶',
-    itemImg: 'cg_rum_handoff', crewImg: 'char_crew', name: '“余烬”克劳德', role: '大副 · 昔日囚船叛将',
+    itemImg: 'cg_rum_handoff', crewImg: 'char_crew', name: '“余烬”克劳德', role: '大副 · 昔日囚船叛将', emotion: 'smirk', voEn: 'Take a draught of black rum to warm your marrow, Captain. Five years gone I burned in a convict-ship hold at the Whale-Ring... Trust these scorched bones, and I shall hold the wheel against any gale.',
     dialogue: '克劳德将一只沾满煤灰的粗颈黑朗姆酒瓶按进你掌心，骷髅颌骨发出低沉摩擦声：“船长，喝一口暖暖胃吧。五年前我曾是皇家囚船的大副，在鲸骸炉环的熔岩里被同僚锁进底舱烧成这副鬼样……若您信得过这具焦骨，大浪来时我替您死死按住舵轮。”',
     choices: [
       { label: '仰头饮下烈酒，与他碰瓶立誓', sub: '信赖 +22 · 恐惧 -8 · 士气 +8（危难时克劳德将舍命护船）', badge: '信', trust: 22, terror: -8, morale: 8, log: '与大副克劳德共饮黑朗姆，知晓其囚船旧事，信赖大增！' },
@@ -2813,7 +3033,7 @@ const HANDOFF_EVENTS = {
   },
   engineer: {
     title: '底舱交接 · 老巴罗递上黄铜扳手与堵漏木塞',
-    itemImg: 'cg_wrench_handoff', crewImg: 'char_npc', name: '老巴罗', role: '轮机长 · 锅炉惨案幸存者',
+    itemImg: 'cg_wrench_handoff', crewImg: 'char_npc', name: '老巴罗', role: '轮机长 · 锅炉惨案幸存者', emotion: 'injured', voEn: 'This brass spanner belonged to my lad, sir... Lost him when the old dry-dock boiler blew three winters past. Keep it on the bridge—spare the crew from folly, and I’ll die beside that furnace for ye.',
     dialogue: '老巴罗满手油污，郑重递来一柄缠着麻绳的沉重黄铜扳手与浸油木塞：“船长，这把扳手原是我儿子的。三年前灰钟港旧船坞锅炉炸膛，我没能把他拖出来……把这套应急工具留在舰桥吧，只要您不拿大伙儿的命去硬闯死局，老头子拼了命也保锅炉不炸！”',
     choices: [
       { label: '双手接过扳手，郑重承诺护全船周全', sub: '信赖 +22 · 船体 +10 · 士气 +8（危机时老巴罗愿赴汤蹈火抢修）', badge: '誓', trust: 22, hull: 10, morale: 8, log: '收下老巴罗亡子的黄铜扳手，轮机长信赖大增！' },
@@ -2823,7 +3043,7 @@ const HANDOFF_EVENTS = {
   },
   lookout: {
     title: '瞭望台交接 · 米洛递来沾满盐霜的深海草图',
-    itemImg: 'cg_sketch_handoff', crewImg: 'char_crew2', name: '“红瞳”米洛', role: '瞭望手 · 巨眼凝视孤儿',
+    itemImg: 'cg_sketch_handoff', crewImg: 'char_crew2', name: '“红瞳”米洛', role: '瞭望手 · 巨眼凝视孤儿', emotion: 'terrified', voEn: 'I dreamed of that towering crimson eye even back in the lighthouse orphanage, Captain... It blinked through the mist last night. These salt-stained charts mark the safer currents—will you trust my cursed sight?',
     dialogue: '少年手指微颤，将一卷沾满盐霜的羊皮炭笔草图递到你面前——画上是几只悬浮在黑海上空的巨大竖瞳：“船长，我从小在灯塔孤儿院就总梦见那只眼睛。昨晚它又在水雾里眨眼了……这页草图标出了避开暗流的潮线，您愿意相信我这只怪眼吗？”',
     choices: [
       { label: '披上大衣替他挡风，将草图郑重夹入手账', sub: '信赖 +24 · 恐惧 -10 · 永久揭示一处未勘明岛屿', badge: '护', trust: 24, terror: -10, revealIsl: true, log: '安抚米洛并珍藏深海草图，瞭望手信赖大增！' },
@@ -2845,14 +3065,8 @@ function triggerForcedHandoff(crewId) {
   document.getElementById('handoff-crew-img').src = ASSETS[def.crewImg] || '';
   document.getElementById('handoff-crew-name').textContent = def.name;
   document.getElementById('handoff-crew-role').textContent = def.role;
-  const handoffEn = {
-    mate: 'Take a pull of this black rum, Cap’n. Five years past I was mate on a convict hulk—locked in the bilge to burn in the southern lava ring. If you trust these charred bones, I’ll hold the wheel when the great wave strikes.',
-    engineer: 'This brass spanner belonged to my boy, sir. Three years ago a boiler blew in Graybell drydock and I could not drag him clear... Keep it on the bridge. So long as you don’t throw our lives away, old Barrow will keep this iron lady afloat.',
-    lookout: 'Ever since the lighthouse orphanage I have dreamt of that vertical eye hanging over the zee... Last night it blinked in the mist again. I sketched the safe current lines for you, Captain—will you trust this cursed eye of mine?'
-  };
-  const handoffEmo = { mate: 'injured', engineer: 'neutral', lookout: 'alert' };
-  document.getElementById('handoff-dialogue').innerHTML = `${def.dialogue}<div class="vo-en-whisper"><span class="vo-speaking-dot">🔊</span>${handoffEn[crewId] || ''}</div>`;
-  VoiceEngine.speak(crewId, handoffEmo[crewId] || 'neutral', handoffEn[crewId] || '');
+  document.getElementById('handoff-dialogue').textContent = def.dialogue;
+  VoiceEngine.speak(crewId, def.dialogue, def.emotion || 'neutral', def.voEn || '');
   const cBox = document.getElementById('handoff-choices');
   cBox.innerHTML = '';
   def.choices.forEach(ch => {
@@ -3708,8 +3922,8 @@ function updateGame(dt) {
   if (state.reefCooldown > 0) state.reefCooldown = Math.max(0, state.reefCooldown - dt);
   if (state.banterCooldown > 0) state.banterCooldown = Math.max(0, state.banterCooldown - dt);
 
-  let ix = (keys['d'] || keys['arrowright'] ? 1 : 0) - (keys['a'] || keys['arrowleft'] ? 1 : 0) + (touchSteer.x || 0);
-  let iy = (keys['s'] || keys['arrowdown'] ? 1 : 0) - (keys['w'] || keys['arrowup'] ? 1 : 0) + (touchSteer.y || 0);
+  let ix = (keys['d'] || keys['arrowright'] ? 1 : 0) - (keys['a'] || keys['arrowleft'] ? 1 : 0) + (touchJoy.active ? touchJoy.dx : 0);
+  let iy = (keys['s'] || keys['arrowdown'] ? 1 : 0) - (keys['w'] || keys['arrowup'] ? 1 : 0) + (touchJoy.active ? touchJoy.dy : 0);
   const inputLen = Math.hypot(ix, iy);
   const stormSlow = state.stormStage >= 1 ? 0.62 : 1.0;
   const auxMult = (state.ship.overdrive && state.hullMods.auxFunnel) ? 1.18 : 1.0;
@@ -4079,9 +4293,22 @@ function updateGame(dt) {
 
 // ==================== 17. Canvas 2D 多层深海渲染器 ====================
 const canvas = document.getElementById('game-canvas'), ctx = canvas.getContext('2d');
+function syncLandscapeLayout() {
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const isTouch = window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window);
+  const isSmallScreen = Math.min(vw, vh) <= 560 || (isTouch && Math.max(vw, vh) <= 1080);
+  const needForceRotate = isSmallScreen && vh > vw;
+  document.body.classList.toggle('force-landscape', needForceRotate);
+  document.body.classList.toggle('mobile-landscape', isSmallScreen);
+  return {
+    w: needForceRotate ? vh : vw,
+    h: needForceRotate ? vw : vh
+  };
+}
 function resizeCanvas() {
-  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
-  const tcv = document.getElementById('title-bg-canvas'); if (tcv) { tcv.width = window.innerWidth; tcv.height = window.innerHeight; }
+  const dim = syncLandscapeLayout();
+  canvas.width = dim.w; canvas.height = dim.h;
+  const tcv = document.getElementById('title-bg-canvas'); if (tcv) { tcv.width = dim.w; tcv.height = dim.h; }
 }
 window.addEventListener('resize', resizeCanvas);
 
@@ -4465,56 +4692,52 @@ function mainLoop(ts) {
   requestAnimationFrame(mainLoop);
 }
 
-const touchSteer = { x: 0, y: 0, active: false };
-function initMobileJoystick() {
-  const base = document.getElementById('joy-base'), knob = document.getElementById('joy-knob');
-  if (!base || !knob) return;
+
+// 移动端横屏黄铜虚拟舵盘摇杆控制
+const touchJoy = { active: false, dx: 0, dy: 0, id: null };
+function initTouchJoystick() {
+  const pad = document.getElementById('touch-joystick');
+  const knob = document.getElementById('touch-joy-knob');
+  if (!pad || !knob) return;
   const maxR = 36;
   const updateFromClient = (cx, cy) => {
-    const r = base.getBoundingClientRect();
-    let dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
-    const dist = Math.hypot(dx, dy);
-    if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy / dist) * maxR; }
-    knob.style.transform = `translate(${dx}px, ${dy}px)`;
-    touchSteer.x = dist > 6 ? dx / maxR : 0;
-    touchSteer.y = dist > 6 ? dy / maxR : 0;
+    const r = pad.getBoundingClientRect();
+    let ox = cx - (r.left + r.width / 2), oy = cy - (r.top + r.height / 2);
+    // 若竖握手机触发了 90° 自动横板旋转，同步将屏幕触控向量旋转至横板逻辑坐标
+    if (document.body.classList.contains('force-landscape')) {
+      const rx = oy, ry = -ox;
+      ox = rx; oy = ry;
+    }
+    const d = Math.hypot(ox, oy);
+    const cl = Math.min(maxR, d);
+    const nx = d > 4 ? (ox / d) * (cl / maxR) : 0;
+    const ny = d > 4 ? (oy / d) * (cl / maxR) : 0;
+    touchJoy.dx = nx; touchJoy.dy = ny;
+    knob.style.transform = `translate(${(nx * maxR).toFixed(1)}px, ${(ny * maxR).toFixed(1)}px)`;
   };
-  const endTouch = () => { touchSteer.active = false; touchSteer.x = 0; touchSteer.y = 0; knob.style.transform = 'translate(0px, 0px)'; };
-  base.addEventListener('pointerdown', (e) => { e.preventDefault(); touchSteer.active = true; base.setPointerCapture(e.pointerId); updateFromClient(e.clientX, e.clientY); });
-  base.addEventListener('pointermove', (e) => { if (touchSteer.active) { e.preventDefault(); updateFromClient(e.clientX, e.clientY); } });
-  base.addEventListener('pointerup', endTouch);
-  base.addEventListener('pointercancel', endTouch);
+  const resetJoy = () => {
+    touchJoy.active = false; touchJoy.dx = 0; touchJoy.dy = 0; touchJoy.id = null;
+    knob.style.transform = 'translate(0px, 0px)';
+  };
+  pad.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); e.stopPropagation();
+    touchJoy.active = true; touchJoy.id = e.pointerId;
+    if (pad.setPointerCapture) pad.setPointerCapture(e.pointerId);
+    updateFromClient(e.clientX, e.clientY);
+  });
+  pad.addEventListener('pointermove', (e) => {
+    if (!touchJoy.active || e.pointerId !== touchJoy.id) return;
+    e.preventDefault(); updateFromClient(e.clientX, e.clientY);
+  });
+  pad.addEventListener('pointerup', (e) => { if (e.pointerId === touchJoy.id) resetJoy(); });
+  pad.addEventListener('pointercancel', resetJoy);
 }
 
 window.addEventListener('load', () => {
-  preloadImages(); resizeCanvas(); VoiceEngine.init(); initMobileJoystick();
-  // 起始界面尝试自动启播 BGM，并在首次交互时立即解锁 BGM 与船长英音开场旁白
-  const titleBtn = document.getElementById('btn-title-audio');
-  const unlockTitleAudio = (speakWelcome = false) => {
-    AudioEngine.startBGM();
-    if (titleBtn && !AudioEngine.mutedTitle) { titleBtn.classList.add('active'); titleBtn.textContent = '♫ 声音已启 · 静音'; }
-    if (speakWelcome && !AudioEngine.mutedTitle) VoiceEngine.speakTitleWelcome();
-  };
-  AudioEngine.startBGM();
-  const titleScreen = document.getElementById('title-screen');
-  titleScreen.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('#btn-title-audio')) return;
-    unlockTitleAudio(true);
-  }, { once: true });
-  if (titleBtn) {
-    titleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (!AudioEngine.bgmStarted) {
-        AudioEngine.mutedTitle = false;
-        unlockTitleAudio(true);
-      } else {
-        AudioEngine.mutedTitle = !AudioEngine.mutedTitle;
-        AudioEngine.applyBgmVolume();
-        if (AudioEngine.mutedTitle) { VoiceEngine.stop(); titleBtn.classList.remove('active'); titleBtn.textContent = '🔇 已静音 · 点击启声'; }
-        else { titleBtn.classList.add('active'); titleBtn.textContent = '♫ 声音已启 · 静音'; VoiceEngine.speakTitleWelcome(); }
-      }
-    });
-  }
+  preloadImages(); resizeCanvas(); initTouchJoystick();
+  window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 180));
+  const btnMobLog = document.getElementById('btn-mobile-log');
+  if (btnMobLog) btnMobLog.addEventListener('click', () => { AudioEngine.playClick(); document.getElementById('logbook-panel').classList.toggle('mobile-open'); });
   if (hasSavedProgress()) document.getElementById('btn-continue-game').classList.add('has-save');
 
   document.getElementById('btn-continue-game').addEventListener('click', () => {
@@ -4532,9 +4755,6 @@ window.addEventListener('load', () => {
   document.getElementById('vol-bgm').addEventListener('input', e => { AudioEngine.volBgm = parseFloat(e.target.value); AudioEngine.applyBgmVolume(); });
   document.getElementById('vol-env').addEventListener('input', e => { AudioEngine.volEnv = parseFloat(e.target.value); });
   document.getElementById('vol-sfx').addEventListener('input', e => { AudioEngine.volSfx = parseFloat(e.target.value); });
-  document.getElementById('vol-vo').addEventListener('input', e => { VoiceEngine.volume = parseFloat(e.target.value); });
-  document.getElementById('toggle-vo').addEventListener('change', e => { VoiceEngine.enabled = e.target.checked; if (!VoiceEngine.enabled) VoiceEngine.stop(); });
-  document.getElementById('mobile-log-toggle').addEventListener('click', () => { AudioEngine.playClick(); document.getElementById('logbook-panel').classList.toggle('mobile-open'); });
   document.getElementById('btn-open-chart').addEventListener('click', () => { if (state.flags.inCharCreation) return; state.paused = true; state.ledgerOpen = true; state.ledgerTab = 'chart'; renderLedger(true); });
   document.getElementById('dock-prompt').addEventListener('click', () => triggerNearInteraction());
   document.getElementById('hb-lamp').addEventListener('click', () => { state.ship.lampOn = !state.ship.lampOn; AudioEngine.playClick(); updateHUD(); });
@@ -4556,6 +4776,52 @@ window.addEventListener('load', () => {
     document.getElementById('sticky-arrow').textContent = n.classList.contains('collapsed') ? '▸' : '▾';
   });
   document.getElementById('btn-restart-game').addEventListener('click', () => { AudioEngine.playClick(); resetGameNew(); });
+
+
+  // V7: 初始化维多利亚英式男声引擎 & 起始界面自动播放 BGM（兼容浏览器自动播放策略）
+  VoiceEngine.refreshVoices();
+  setTimeout(() => VoiceEngine.refreshVoices(), 500);
+  AudioEngine.startBGM();
+  const unlockTitleBgm = () => { if (!AudioEngine.bgmStarted && !AudioEngine.bgmMuted) AudioEngine.startBGM(); };
+  document.getElementById('title-screen').addEventListener('pointerdown', unlockTitleBgm, { passive: true });
+  document.addEventListener('keydown', unlockTitleBgm, { once: true });
+  document.getElementById('btn-title-bgm').addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!AudioEngine.bgmStarted) { AudioEngine.bgmMuted = false; AudioEngine.startBGM(); }
+    else { AudioEngine.bgmMuted = !AudioEngine.bgmMuted; AudioEngine.applyBgmVolume(); AudioEngine.updateTitleBgmBtn(); }
+  });
+
+  // 混音器：角色配音音量、开关与四人男声试听
+  document.getElementById('vol-vo').addEventListener('input', e => { VoiceEngine.volume = parseFloat(e.target.value); });
+  document.getElementById('btn-vo-toggle').addEventListener('click', (e) => {
+    e.stopPropagation();
+    VoiceEngine.enabled = !VoiceEngine.enabled;
+    if (!VoiceEngine.enabled) VoiceEngine.stop();
+    e.target.textContent = VoiceEngine.enabled ? '配音:开' : '配音:关';
+  });
+  const voSamples = {
+    captain:  { em: 'neutral', zh: '罗盘玻璃又凝了一层咸露。', en: 'Steady at the helm, men. Three hundred fathoms of black water lie beneath our keel.' },
+    mate:     { em: 'smirk',   zh: '灰钟港的煤雾越发黏稠了，船长。', en: 'Greybell fog grows thicker by the watch, Cap’n. Good night for a stiff rum.' },
+    engineer: { em: 'alert',   zh: '明轮轴承刚抹过三层鲸脂。', en: 'Boiler pressure’s holding steady, sir! Give the word and I’ll push her to full steam.' },
+    lookout:  { em: 'smirk',   zh: '灯芯刚用铜剪修齐，船长。', en: 'Wick trimmed neat with the brass shears, Captain... Though something watches from the fog.' }
+  };
+  document.querySelectorAll('[data-vo-test]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const r = btn.dataset.voTest, s = voSamples[r];
+      VoiceEngine.speak(r, s.zh, s.em, s.en);
+    });
+  });
+
+  // 手机端横版：窄矮屏默认折叠便签，并绑定虚拟黄铜触控舵盘与快捷按键
+  if (window.innerHeight <= 560) {
+    const sn = document.getElementById('captain-sticky-note');
+    if (sn) { sn.classList.add('collapsed'); document.getElementById('sticky-arrow').textContent = '▸'; }
+  }
+  document.getElementById('btn-touch-toggle').addEventListener('click', () => {
+    AudioEngine.playClick();
+    document.body.classList.toggle('mobile-landscape');
+  });
 
   requestAnimationFrame(mainLoop);
 });
